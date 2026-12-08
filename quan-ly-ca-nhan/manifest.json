@@ -1,7 +1,7 @@
 {
   "name": "Quản lý cá nhân",
   "short_name": "Quản lý",
-  "description": "Lịch trình, việc cần làm và thói quen hằng ngày",
+  "description": "Lịch trình, việc cần làm, thói quen và thu chi cá nhân",
   "lang": "vi",
   "start_url": "./index.html",
   "scope": "./",
@@ -15,6 +15,7 @@
     { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
+    { "name": "Ghi thu chi", "url": "./index.html#money" },
     { "name": "Lịch", "url": "./index.html#calendar" },
     { "name": "Việc cần làm", "url": "./index.html#tasks" }
   ]

@@ -170,6 +170,7 @@
       hero +
       section("Lịch hôm nay", evBody, `<button class="mini" data-act="addEvent">+ Thêm</button>`) +
       section("Việc cần làm", tBody, `<button class="mini" data-act="addTask">+ Thêm</button>`) +
+      window.Finance.todayCard() +
       section("Thói quen", hBody)
     );
   }
@@ -348,7 +349,7 @@
   function viewSettings() {
     const s = S.state.settings;
     const last = s.lastSync ? new Date(s.lastSync).toLocaleString("vi-VN") : "chưa lần nào";
-    const counts = `${S.all("tasks").length} việc · ${S.all("events").length} lịch hẹn · ${S.all("habits").length} thói quen`;
+    const counts = `${S.all("tasks").length} việc · ${S.all("events").length} lịch hẹn · ${S.all("habits").length} thói quen · ${S.all("txns").length} khoản thu chi`;
     return `
     ${section(
       "☁️ Đồng bộ Google Sheets",
@@ -379,7 +380,7 @@
       `<p class="hint">Xoá toàn bộ dữ liệu trên máy này. Nếu đã đồng bộ, lần đồng bộ sau sẽ tải lại dữ liệu từ Google Sheets.</p>
       <button class="btn ghost danger-t" data-act="resetAll">Xoá dữ liệu trên máy này</button>`
     )}
-    <p class="muted small center">Quản lý cá nhân · phiên bản 1.0 · Tài chính: sắp có</p>`;
+    <p class="muted small center">Quản lý cá nhân · phiên bản 1.1</p>`;
   }
 
   /* =========================================================
@@ -562,6 +563,7 @@
     openSheet(
       "Thêm mới",
       `<div class="quick">
+        <button class="qbtn" data-act="addTx"><span>💰</span>Khoản thu chi<small>Ghi nhanh tiền vào, tiền ra</small></button>
         <button class="qbtn" data-act="addTask" ${date ? `data-date="${date}"` : ""}><span>✅</span>Việc cần làm<small>Có hạn chót, mức ưu tiên</small></button>
         <button class="qbtn" data-act="addEvent" ${date ? `data-date="${date}"` : ""}><span>📅</span>Lịch hẹn<small>Có giờ, có thể lặp lại</small></button>
         <button class="qbtn" data-act="addHabit"><span>🌱</span>Thói quen<small>Theo dõi mỗi ngày</small></button>
@@ -719,11 +721,17 @@
     settings() {
       go(ui.view === "settings" ? "today" : "settings");
     },
-    quickAdd,
+    quickAdd() {
+      if (ui.view === "money") return acts.addTx({});
+      quickAdd();
+    },
     closeSheet() {
       closeSheet();
     },
   };
+
+  // Nối phần Tài chính (js/finance.js)
+  window.Finance.init({ S, D, ui, acts, esc, toast, openSheet, closeSheet, section, empty, render, go });
 
   function shiftMonth(n) {
     const [y, m] = ui.calMonth.split("-").map(Number);
@@ -759,6 +767,7 @@
     calendar: ["Lịch", viewCalendar],
     tasks: ["Việc cần làm", viewTasks],
     habits: ["Thói quen", viewHabits],
+    money: ["Tiền", () => window.Finance.view()],
     settings: ["Cài đặt", viewSettings],
   };
 
@@ -806,7 +815,7 @@
     if (!fn) return;
     e.preventDefault();
     e.stopPropagation();
-    fn(Object.assign({}, el.dataset));
+    fn(Object.assign({}, el.dataset), el);
   });
 
   document.addEventListener("change", (e) => {

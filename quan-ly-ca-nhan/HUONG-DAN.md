@@ -1,4 +1,4 @@
-# App Quản lý cá nhân: Hướng dẫn
+# App Quản lý cá nhân: Hướng dẫn (phiên bản 1.1)
 
 App chạy trên trình duyệt và cài lên màn hình điện thoại như một app thật (PWA). Dữ liệu lưu ngay trên điện thoại, mở được khi không có mạng. Bạn có thể bật thêm sao lưu và đồng bộ sang Google Sheets của mình.
 
@@ -11,12 +11,29 @@ App chạy trên trình duyệt và cài lên màn hình điện thoại như m�
 - **Cài đặt**: đồng bộ Google Sheets, tải file sao lưu hoặc khôi phục, hướng dẫn cài app.
 - Tự đổi sang giao diện tối theo cài đặt của điện thoại.
 
+**Giai đoạn 2 (đã xong): Tài chính cá nhân**, nằm ở tab 💰 **Tiền**
+- **Ghi thu chi nhanh**: nút **+** → gõ số tiền (tự thêm dấu chấm; nút `+000` để gõ 45 → 45.000; có sẵn 20k/50k/100k/500k) → chạm chọn danh mục → Lưu. App nhớ ví bạn dùng lần trước.
+- 3 loại: **Chi**, **Thu**, **Chuyển ví** (ví dụ rút tiền từ ngân hàng ra tiền mặt).
+- **Sổ thu chi**: các khoản trong tháng, nhóm theo ngày, có tổng chi/thu mỗi ngày. Nút ‹ › để xem tháng khác.
+- **Báo cáo**:
+  - chi theo danh mục, xếp từ nhiều đến ít (chạm vào một danh mục để xem các khoản);
+  - so sánh với cùng kỳ tháng trước;
+  - biểu đồ thu – chi 6 tháng (chạm vào cột để xem số, có bảng số liệu);
+  - biểu đồ chi từng ngày, kèm trung bình/ngày và dự kiến cả tháng;
+  - danh sách nguồn thu.
+- **Ngân sách**: hạn mức tổng và theo từng danh mục. Thanh màu xanh / vàng (≥ 80%) / đỏ (vượt). Vạch dọc cho biết hôm nay đang ở đâu trong tháng. Hiện số tiền còn được tiêu mỗi ngày. Có cảnh báo ngay khi ghi một khoản làm vượt ngưỡng.
+- **Ví**: tiền mặt, ngân hàng, ví điện tử, thẻ tín dụng, tiết kiệm, mỗi ví một số dư; xem tổng tài sản; sửa, thêm, xoá danh mục thu chi.
+- Màn hình **Hôm nay** có thêm thẻ **Chi tiêu**: chi hôm nay, chi tháng này, thanh ngân sách.
+
+> **Lần đầu dùng phần Tiền:** vào tab Tiền → **Ví** → chạm vào từng ví để nhập **số dư hiện có**, rồi thêm các tài khoản ngân hàng / ví điện tử của bạn. Từ đó số dư tự cộng trừ theo các khoản thu chi.
+
 ```
 quan-ly-ca-nhan/
 ├── index.html          ← khung app
 ├── css/app.css         ← giao diện (đổi màu ở đầu file)
 ├── js/store.js         ← lưu dữ liệu + đồng bộ (không cần sửa)
-├── js/app.js           ← các màn hình
+├── js/app.js           ← màn hình Hôm nay, Lịch, Việc, Thói quen, Cài đặt
+├── js/finance.js       ← phần Tiền: thu chi, báo cáo, ngân sách, ví
 ├── manifest.json, sw.js, icons/   ← để cài như app, chạy khi không có mạng
 └── apps-script/Code.gs ← code đồng bộ với Google Sheets
 ```
@@ -57,16 +74,18 @@ Mục đích: sao lưu để không mất dữ liệu khi đổi hoặc mất đ
 
 Sau đó:
 - App tự đồng bộ vài giây sau mỗi thay đổi và mỗi khi bạn mở lại app. Nút ↻ ở góc trên để đồng bộ ngay.
-- Trong Google Sheet có các tab **Việc cần làm**, **Lịch hẹn**, **Thói quen** để bạn xem. Tab `_data` là dữ liệu của app: **đừng sửa tay**.
+- Trong Google Sheet có các tab **Việc cần làm**, **Lịch hẹn**, **Thu chi**, **Thói quen** để bạn xem. Tab **Thu chi** có thể dùng để lọc hoặc làm Pivot Table trong Google Sheets. Tab `_data` là dữ liệu của app: **đừng sửa tay**.
 - Trên máy khác: mở link app, nhập cùng link và mật khẩu, bấm đồng bộ là có đủ dữ liệu.
 - Sửa cùng lúc trên 2 máy: mục nào được sửa sau cùng sẽ được giữ.
 
+> **Đã cài đồng bộ từ bản trước (chỉ có lịch)?** Dán lại toàn bộ `Code.gs` mới (giữ nguyên `MAT_KHAU` của bạn), rồi làm bước dưới đây để cập nhật. Nếu chưa cập nhật, dữ liệu thu chi sẽ **không** được sao lưu.
+>
 > **Khi sửa Code.gs sau này**: *Triển khai → Quản lý các bản triển khai → ✏️ → Phiên bản: Mới → Triển khai* để giữ nguyên link cũ.
 
 ## Sửa và cập nhật app
 
 - Đổi màu chủ đạo: sửa `--primary` ở đầu `css/app.css`.
-- Sau khi sửa code, **tăng số phiên bản** trong `sw.js` (`const VERSION = "v1.0.1"`) để điện thoại tải bản mới. Có thể phải đóng hẳn app rồi mở lại 1–2 lần.
+- Sau khi sửa code, **tăng số phiên bản** trong `sw.js` (ví dụ từ `"v1.1.0"` lên `"v1.1.1"`) để điện thoại tải bản mới. Có thể phải đóng hẳn app rồi mở lại 1–2 lần.
 - Xem thử trên máy tính: VS Code + Live Server, mở `index.html`, bật chế độ điện thoại (F12 → biểu tượng điện thoại).
 
 ## Giới hạn hiện tại
@@ -78,7 +97,6 @@ Sau đó:
 
 | Giai đoạn | Nội dung |
 |---|---|
-| 2 | Pomodoro / bấm giờ cho từng việc, thống kê thời gian theo tuần, việc lặp lại |
-| 3 | **Tài chính cá nhân**: ví, thu chi, danh mục, báo cáo tháng (tab mới trong cùng app) |
-| 4 | Ngân sách và cảnh báo, hoá đơn định kỳ tự hiện trên lịch, mục tiêu tiết kiệm |
+| 3 | Hoá đơn định kỳ (tiền nhà, điện, nước, trả góp) tự ghi và tự hiện trên Lịch; mục tiêu tiết kiệm; theo dõi nợ / cho vay |
+| 4 | Pomodoro / bấm giờ cho từng việc, thống kê thời gian theo tuần, việc lặp lại |
 | 5 | Đồng bộ Google Calendar, nhắc nhở, xuất Excel |

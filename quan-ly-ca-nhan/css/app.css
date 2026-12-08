@@ -227,7 +227,7 @@ main { max-width: 640px; margin: 0 auto; padding: 4px 14px 24px; }
 /* ===== Thanh tab dưới ===== */
 .tabbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 15;
-  display: grid; grid-template-columns: repeat(4, 1fr);
+  display: grid; grid-template-columns: repeat(5, 1fr);
   padding: 6px 6px calc(6px + var(--safe-b));
   background: color-mix(in srgb, var(--card) 92%, transparent);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
@@ -329,3 +329,141 @@ main { max-width: 640px; margin: 0 auto; padding: 4px 14px 24px; }
 @media (min-width: 700px) {
   .tabbar { max-width: 640px; margin: 0 auto; border-radius: 20px 20px 0 0; border: 1px solid var(--line); }
 }
+
+/* =========================================================
+ * TÀI CHÍNH
+ * ========================================================= */
+:root {
+  --s1: #257de0;  /* cột Thu */
+  --s2: #f47230;  /* cột Chi */
+  --good: #0aac23;
+  --warn: #fbb315;
+  --crit: #dc3c3d;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --s1: #338ced; --s2: #e76624; }
+}
+
+.money-hero {
+  background: linear-gradient(140deg, #24445e, var(--primary));
+  color: #fff; border-radius: 22px; padding: 10px 14px 14px; margin-bottom: 14px;
+}
+.mh-top { display: flex; align-items: center; justify-content: space-between; }
+.mh-top .icon-btn { color: #fff; font-size: 26px; }
+.mh-top b { font-size: 16px; }
+.mh-bal { text-align: center; margin: 2px 0 12px; }
+.mh-bal span { display: block; font-size: 13px; opacity: 0.85; }
+.mh-bal b { font-size: 28px; font-weight: 750; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.money-hero .stat b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.money-hero .stat span { display: block; }
+
+.tx-icon { width: 40px; height: 40px; flex: none; border-radius: 12px; background: var(--bg); display: grid; place-items: center; font-size: 21px; }
+.amt { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.amt.inc { color: var(--primary); }
+.amt.exp { color: var(--text); }
+.amt.neutral { color: var(--muted); }
+.day-h { display: flex; justify-content: space-between; text-transform: none; letter-spacing: 0; font-size: 14px; }
+.total-row { cursor: default; border-top: 1.5px solid var(--line); border-bottom: 0; }
+.total-row b:first-child { flex: 1; }
+.filter-chip { display: inline-flex; align-items: center; gap: 8px; background: var(--primary-soft); color: var(--primary); font-weight: 600; font-size: 14px; padding: 6px 6px 6px 12px; border-radius: 99px; margin-bottom: 6px; }
+.filter-chip button { width: 24px; height: 24px; border-radius: 50%; background: var(--card); }
+
+.money-today { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; cursor: pointer; }
+.money-today > div { background: var(--bg); border-radius: 14px; padding: 10px 12px; }
+.money-today b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+
+/* Báo cáo */
+.big-num { font-size: 26px; font-weight: 750; font-variant-numeric: tabular-nums; margin-bottom: 4px; }
+.cat-bars { display: flex; flex-direction: column; gap: 4px; }
+.cat-bar { display: flex; align-items: center; gap: 10px; text-align: left; padding: 6px 2px; border-radius: 10px; }
+.cat-bar:active { background: var(--bg); }
+.cb-icon { font-size: 20px; width: 28px; text-align: center; }
+.cb-main { flex: 1; min-width: 0; }
+.cb-top { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+.cb-top b { font-variant-numeric: tabular-nums; }
+.cb-track { display: block; height: 8px; margin-top: 4px; }
+.cb-track i { display: block; height: 100%; min-width: 4px; background: var(--s2); border-radius: 0 4px 4px 0; }
+.cb-pct { width: 38px; text-align: right; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.legend { display: flex; gap: 14px; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 10px; height: 10px; border-radius: 3px; }
+.legend i.s1 { background: var(--s1); }
+.legend i.s2 { background: var(--s2); }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart .s1 { fill: var(--s1); }
+.chart .s2 { fill: var(--s2); }
+.chart .dim { opacity: 0.3; }
+.chart .gridl { stroke: var(--line); stroke-width: 1; }
+.chart .axis { stroke: var(--muted); stroke-width: 1; opacity: 0.5; }
+.chart .tick { fill: var(--muted); font-size: 10px; }
+.chart .tick.b { fill: var(--text); font-weight: 700; }
+.chart .hit { fill: transparent; cursor: pointer; }
+.chart .hit.on { fill: var(--text); fill-opacity: 0.06; }
+.chart .tip {
+  position: absolute; bottom: calc(100% + 4px); z-index: 2; pointer-events: none;
+  background: var(--text); color: var(--bg); font-size: 12.5px; line-height: 1.4;
+  padding: 7px 10px; border-radius: 10px; white-space: nowrap; font-variant-numeric: tabular-nums;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tbl td { padding: 7px 2px; border-bottom: 1px solid var(--line); }
+.tbl td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.tbl tr.sum td { font-weight: 700; border-bottom: 0; }
+
+/* Ngân sách */
+.bud { padding: 10px 2px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.bud:last-child { border-bottom: 0; }
+.bud.big { padding-top: 2px; }
+.bud-top { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; margin-bottom: 6px; }
+.bud-top span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; }
+.bud-sub { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-top: 6px; }
+.pwrap { position: relative; }
+.pbar { height: 10px; background: var(--bg); border-radius: 99px; overflow: hidden; }
+.pbar i { display: block; height: 100%; border-radius: 99px; }
+.pbar.good i { background: var(--good); }
+.pbar.warn i { background: var(--warn); }
+.pbar.crit i { background: var(--crit); }
+.today-mark { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--text); opacity: 0.55; border-radius: 2px; }
+
+/* Form tiền */
+.type-pick { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--bg); border-radius: 14px; padding: 4px; gap: 4px; }
+.type-pick label { position: relative; }
+.type-pick input { position: absolute; opacity: 0; }
+.type-pick span { display: block; text-align: center; padding: 9px 0; border-radius: 10px; font-weight: 700; color: var(--muted); font-size: 15px; }
+.type-pick input:checked + span { background: var(--card); color: var(--text); box-shadow: var(--shadow); }
+.type-pick .tp-out input:checked + span { color: var(--s2); }
+.type-pick .tp-in input:checked + span { color: var(--primary); }
+.amount-box { display: flex; align-items: baseline; gap: 6px; border-bottom: 2px solid var(--line); padding: 2px 4px; }
+.amount-box:focus-within { border-color: var(--primary); }
+.form .amount-box input.money-input {
+  border: 0; background: none; padding: 4px 0; min-height: 0; font-size: 34px; font-weight: 750;
+  font-variant-numeric: tabular-nums; border-radius: 0;
+}
+.amount-box span { font-size: 22px; font-weight: 700; color: var(--muted); }
+.cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.cat-grid label { position: relative; }
+.cat-grid input { position: absolute; opacity: 0; }
+.cat-grid span {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center;
+  padding: 8px 2px; border-radius: 12px; border: 1.5px solid transparent; background: var(--bg);
+  font-size: 11px; font-weight: 600; color: var(--text); line-height: 1.2; min-height: 66px;
+}
+.cat-grid i { font-style: normal; font-size: 22px; }
+.cat-grid input:checked + span { border-color: var(--primary); background: var(--primary-soft); }
+#sheetForm .only-in, #sheetForm .only-transfer { display: none; }
+#sheetForm[data-type="in"] .only-out { display: none; }
+#sheetForm[data-type="in"] .only-in { display: block; }
+#sheetForm[data-type="transfer"] .only-out { display: none; }
+#sheetForm[data-type="transfer"] .only-transfer { display: flex; }
+#sheetForm[data-type="transfer"] .not-transfer { display: none; }
+#sheetForm label > span.only-transfer, #sheetForm label > span.not-transfer { font: inherit; }
+#sheetForm[data-type="transfer"] label > span.only-transfer { display: inline; }
+.seg.in-sheet { margin: 0 0 8px; padding: 0; }
+.seg.in-sheet button { box-shadow: none; background: var(--bg); }
+.seg.in-sheet button.on { background: var(--text); color: var(--bg); }
+.tbl-wrap summary { font-size: 14px; font-weight: 600; color: var(--primary); padding: 8px 0 2px; cursor: pointer; }
+.tbl tr.th td { font-weight: 700; color: var(--muted); font-size: 12px; }
+.tbl td:nth-child(2):not(:last-child) { text-align: right; }
+.money-today + .pwrap { margin-top: 14px; }

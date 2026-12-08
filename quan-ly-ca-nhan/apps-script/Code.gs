@@ -8,7 +8,7 @@
 const MAT_KHAU = "doi-mat-khau-nay";
 
 const TAB_DATA = "_data"; // app dùng tab này, đừng sửa tay
-const KINDS = ["tasks", "events", "habits", "logs"];
+const KINDS = ["tasks", "events", "habits", "logs", "wallets", "categories", "txns", "budgets"];
 
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
@@ -75,6 +75,20 @@ function writeReadable_(items) {
     alive.filter(function (x) { return x.kind === "events"; })
       .sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); })
       .map(function (e) { return [e.title, e.date, e.allDay ? "Cả ngày" : e.start || "", e.end || "", REP[e.repeat || "none"], e.until || "", e.place || "", e.note || ""]; }));
+
+  const catName = {}, walletName = {};
+  alive.forEach(function (x) {
+    if (x.kind === "categories") catName[x.id] = (x.icon || "") + " " + x.name;
+    if (x.kind === "wallets") walletName[x.id] = x.name;
+  });
+  const LOAI = { out: "Chi", in: "Thu", transfer: "Chuyển ví" };
+  put("Thu chi", ["Ngày", "Loại", "Số tiền", "Danh mục", "Ví", "Đến ví", "Ghi chú"],
+    alive.filter(function (x) { return x.kind === "txns"; })
+      .sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); })
+      .map(function (t) {
+        return [t.date, LOAI[t.type] || t.type, t.type === "out" ? -t.amount : t.amount, catName[t.categoryId] || "",
+          walletName[t.walletId] || "", walletName[t.toWalletId] || "", t.note || ""];
+      }));
 
   const habits = alive.filter(function (x) { return x.kind === "habits"; });
   const logs = alive.filter(function (x) { return x.kind === "logs"; });

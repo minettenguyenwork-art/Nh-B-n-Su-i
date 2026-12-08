@@ -4,7 +4,7 @@
  * ========================================================= */
 (function () {
   const STORAGE_KEY = "qlcn.v1";
-  const KINDS = ["tasks", "events", "habits", "logs"];
+  const KINDS = ["tasks", "events", "habits", "logs", "wallets", "categories", "txns", "budgets"];
 
   /* ---------- Tiện ích ngày giờ ---------- */
   const pad = (n) => String(n).padStart(2, "0");
@@ -59,6 +59,10 @@
       events: [],
       habits: [],
       logs: [],
+      wallets: [],
+      categories: [],
+      txns: [],
+      budgets: [],
       settings: { syncUrl: "", syncKey: "", autoSync: true, lastSync: 0 },
     };
   }
@@ -68,6 +72,7 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return emptyState();
       const s = Object.assign(emptyState(), JSON.parse(raw));
+      KINDS.forEach((k) => (s[k] = Array.isArray(s[k]) ? s[k] : []));
       s.settings = Object.assign(emptyState().settings, s.settings || {});
       return s;
     } catch (e) {
@@ -277,9 +282,53 @@
       Store.state = emptyState();
       Store.state.settings = settings;
       Store.state.settings.lastSync = 0;
+      seedDefaults();
       Store.save(true);
     },
   };
+
+  /* ---------- Danh mục & ví mặc định ----------
+   * Dùng id cố định và updatedAt = 1 để 2 máy cùng tạo mặc định không bị trùng,
+   * và mọi chỉnh sửa của bạn luôn "thắng" bản mặc định khi đồng bộ. */
+  const DEFAULT_CATS = [
+    ["out", "an_uong", "Ăn uống", "🍜"],
+    ["out", "di_cho", "Đi chợ, siêu thị", "🛒"],
+    ["out", "cafe", "Cà phê, trà sữa", "☕"],
+    ["out", "di_lai", "Đi lại, xăng xe", "🛵"],
+    ["out", "nha_cua", "Nhà cửa, tiền nhà", "🏠"],
+    ["out", "hoa_don", "Điện, nước, internet", "💡"],
+    ["out", "mua_sam", "Mua sắm", "🛍️"],
+    ["out", "suc_khoe", "Sức khoẻ", "💊"],
+    ["out", "giao_duc", "Học tập", "📚"],
+    ["out", "giai_tri", "Giải trí, du lịch", "🎬"],
+    ["out", "hieu_hi", "Hiếu hỉ, quà tặng", "🎁"],
+    ["out", "gia_dinh", "Gia đình, con cái", "👨‍👩‍👧"],
+    ["out", "lam_dep", "Làm đẹp", "💇"],
+    ["out", "khac_chi", "Khác", "📦"],
+    ["in", "luong", "Lương", "💼"],
+    ["in", "thuong", "Thưởng", "🎉"],
+    ["in", "kinh_doanh", "Kinh doanh, làm thêm", "🏪"],
+    ["in", "lai", "Lãi tiết kiệm, đầu tư", "📈"],
+    ["in", "duoc_tang", "Được cho, tặng", "🧧"],
+    ["in", "khac_thu", "Khác", "💵"],
+  ];
+  function seedDefaults() {
+    const has = (kind, id) => Store.state[kind].some((x) => x.id === id);
+    let added = false;
+    DEFAULT_CATS.forEach(([type, id, name, icon], i) => {
+      if (!has("categories", "c_" + id)) {
+        Store.state.categories.push({ id: "c_" + id, type, name, icon, order: i, createdAt: 1, updatedAt: 1 });
+        added = true;
+      }
+    });
+    if (!has("wallets", "w_tien_mat")) {
+      Store.state.wallets.push({ id: "w_tien_mat", name: "Tiền mặt", type: "cash", initial: 0, order: 0, createdAt: 1, updatedAt: 1 });
+      added = true;
+    }
+    if (added) localStorage.setItem(STORAGE_KEY, JSON.stringify(Store.state));
+  }
+  Store.seedDefaults = seedDefaults;
+  seedDefaults();
 
   window.Store = Store;
 })();
