@@ -70,6 +70,25 @@
     });
   }
 
+  /* ---------- Hộp xác nhận (thay cho confirm() của trình duyệt) ---------- */
+  window.askConfirm = function (msg, okLabel) {
+    return new Promise((resolve) => {
+      const box = $("#confirm");
+      $("#confirmMsg").textContent = msg;
+      $("#confirmOk").textContent = okLabel || "Xoá";
+      box.hidden = false;
+      const done = (v) => {
+        box.hidden = true;
+        $("#confirmOk").onclick = $("#confirmCancel").onclick = box.onclick = null;
+        resolve(v);
+      };
+      $("#confirmOk").onclick = (e) => (e.stopPropagation(), done(true));
+      $("#confirmCancel").onclick = (e) => (e.stopPropagation(), done(false));
+      box.onclick = (e) => e.target === box && done(false);
+      setTimeout(() => $("#confirmCancel").focus(), 50);
+    });
+  };
+
   /* ---------- Mẫu HTML dùng chung ---------- */
   function taskRow(t) {
     const today = D.today();
@@ -587,15 +606,15 @@
     addTask(d) {
       taskForm(null, { date: d.date, pri: d.pri });
     },
-    deleteTask(d) {
-      if (!confirm("Xoá việc này?")) return;
+    async deleteTask(d) {
+      if (!(await window.askConfirm("Xoá việc này?"))) return;
       S.remove("tasks", d.id);
       closeSheet();
       toast("Đã xoá");
     },
-    clearDone() {
+    async clearDone() {
       const list = S.all("tasks").filter((t) => t.done);
-      if (!confirm(`Xoá ${list.length} việc đã xong?`)) return;
+      if (!(await window.askConfirm(`Xoá ${list.length} việc đã xong?`))) return;
       list.forEach((t) => S.remove("tasks", t.id));
     },
     taskFilter(d) {
@@ -613,7 +632,7 @@
     editEvent(d) {
       eventForm(S.get("events", d.id), d.date);
     },
-    deleteEvent(d) {
+    async deleteEvent(d) {
       const ev = S.get("events", d.id);
       if (!ev) return;
       if (ev.repeat && ev.repeat !== "none" && d.date) {
@@ -627,7 +646,7 @@
         );
         return;
       }
-      if (!confirm("Xoá lịch hẹn này?")) return;
+      if (!(await window.askConfirm("Xoá lịch hẹn này?"))) return;
       acts.deleteAll(d);
     },
     deleteOne(d) {
@@ -682,8 +701,8 @@
     editHabit(d) {
       habitForm(S.get("habits", d.id));
     },
-    deleteHabit(d) {
-      if (!confirm("Xoá thói quen này và toàn bộ lịch sử?")) return;
+    async deleteHabit(d) {
+      if (!(await window.askConfirm("Xoá thói quen này và toàn bộ lịch sử?"))) return;
       S.all("logs")
         .filter((l) => l.habitId === d.id)
         .forEach((l) => S.remove("logs", l.id));
@@ -710,8 +729,8 @@
       a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     },
-    resetAll() {
-      if (!confirm("Xoá toàn bộ dữ liệu trên máy này? Thao tác này không hoàn tác được.")) return;
+    async resetAll() {
+      if (!(await window.askConfirm("Xoá toàn bộ dữ liệu trên máy này? Thao tác này không hoàn tác được."))) return;
       S.resetAll();
       toast("Đã xoá dữ liệu trên máy");
     },

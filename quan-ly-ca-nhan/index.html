@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Quản lý cá nhân</title>
+  <meta name="claude:search" content="App quản lý cá nhân trên điện thoại: lịch hẹn, việc cần làm, thói quen hằng ngày và sổ thu chi. Người dùng ghi khoản chi, xem báo cáo theo danh mục, đặt ngân sách, đánh dấu thói quen và xem lịch tháng. Giao diện thẻ bo tròn màu xanh rêu với thanh tab dưới, giống ứng dụng lịch và sổ chi tiêu.">
   <meta name="description" content="Lịch trình, việc cần làm, thói quen và thu chi cá nhân">
   <meta name="theme-color" content="#2f7d6d">
   <link rel="manifest" href="manifest.json">
@@ -48,6 +49,16 @@
       <button class="icon-btn" data-act="closeSheet" aria-label="Đóng">✕</button>
     </div>
     <div id="sheetBody"></div>
+  </div>
+
+  <div id="confirm" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirmMsg">
+    <div class="confirm-box">
+      <p id="confirmMsg"></p>
+      <div class="btn-row">
+        <button class="btn ghost" id="confirmCancel">Huỷ</button>
+        <button class="btn danger-bg" id="confirmOk">Xoá</button>
+      </div>
+    </div>
   </div>
 
   <div id="toast" role="status"></div>

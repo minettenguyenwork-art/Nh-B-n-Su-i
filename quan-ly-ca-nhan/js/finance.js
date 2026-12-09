@@ -647,8 +647,8 @@
     editTx(d) {
       txForm(S.get("txns", d.id));
     },
-    deleteTx(d) {
-      if (!confirm("Xoá khoản này?")) return;
+    async deleteTx(d) {
+      if (!(await window.askConfirm("Xoá khoản này?"))) return;
       S.remove("txns", d.id);
       h.closeSheet();
       h.toast("Đã xoá");
@@ -688,10 +688,10 @@
     editWallet(d) {
       walletForm(wallet(d.id));
     },
-    deleteWallet(d) {
+    async deleteWallet(d) {
       if (wallets().length <= 1) return h.toast("Cần giữ lại ít nhất 1 ví");
       const n = txns().filter((t) => t.walletId === d.id || t.toWalletId === d.id).length;
-      if (!confirm(n ? `Ví này có ${n} khoản thu chi. Xoá ví sẽ xoá luôn các khoản đó. Tiếp tục?` : "Xoá ví này?")) return;
+      if (!(await window.askConfirm(n ? `Ví này có ${n} khoản thu chi. Xoá ví sẽ xoá luôn các khoản đó. Tiếp tục?` : "Xoá ví này?"))) return;
       txns()
         .filter((t) => t.walletId === d.id || t.toWalletId === d.id)
         .forEach((t) => S.remove("txns", t.id));
@@ -713,11 +713,11 @@
     editCat(d) {
       catForm(d.id ? S.get("categories", d.id) : null, d.type);
     },
-    deleteCat(d) {
+    async deleteCat(d) {
       const c = S.get("categories", d.id);
       const n = txns().filter((t) => t.categoryId === d.id).length;
       if (cats(c.type).length <= 1) return h.toast("Cần giữ lại ít nhất 1 danh mục");
-      if (!confirm(n ? `Có ${n} khoản thuộc danh mục này. Các khoản đó vẫn được giữ, nhưng hiện là "Danh mục đã xoá". Tiếp tục?` : "Xoá danh mục này?")) return;
+      if (!(await window.askConfirm(n ? `Có ${n} khoản thuộc danh mục này. Các khoản đó vẫn được giữ, nhưng hiện là "Danh mục đã xoá". Tiếp tục?` : "Xoá danh mục này?"))) return;
       const b = budget(d.id);
       if (b) S.remove("budgets", b.id);
       S.remove("categories", d.id);

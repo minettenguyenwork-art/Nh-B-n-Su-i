@@ -1,6 +1,6 @@
 /* Service worker: cho app mở được khi không có mạng.
  * Mỗi lần sửa code, tăng số phiên bản dưới đây để điện thoại tải bản mới. */
-const VERSION = "v1.1.0";
+const VERSION = "v1.1.1";
 const CACHE = "qlcn-" + VERSION;
 const FILES = [
   "./", "./index.html", "./css/app.css", "./js/store.js", "./js/finance.js", "./js/app.js", "./manifest.json",
