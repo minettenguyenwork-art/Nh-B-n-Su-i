@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nhabensuoi.dev/sitemap.xml
