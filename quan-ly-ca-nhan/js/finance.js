@@ -234,7 +234,7 @@
       filter = `<div class="filter-chip">Đang lọc: ${h.esc(c.icon + " " + c.name)} <button data-act="mClearCat" aria-label="Bỏ lọc">✕</button></div>`;
     }
     if (!items.length)
-      return `<section class="card">${filter}${h.empty("🧾", "Chưa có khoản thu chi nào trong tháng này.", "addTx", "+ Ghi khoản chi")}</section>`;
+      return `<section class="card">${filter}${h.empty("🧾", "Chưa có khoản thu chi nào trong tháng này.", "addTx", "+ Ghi khoản chi")}<div class="btn-row"><button class="btn ghost" data-act="openImport">📥 Nhập từ sao kê ngân hàng</button></div></section>`;
     const groups = {};
     items
       .slice()
@@ -413,12 +413,13 @@
         "Ví & tài khoản",
         `<div class="list">${rows}</div>
         <div class="row total-row"><b>Tổng cộng</b><b>${money(totalBalance())}</b></div>
-        <div class="btn-row"><button class="btn ghost" data-act="addWallet">+ Thêm ví</button><button class="btn ghost" data-act="addTx" data-type="transfer">🔁 Chuyển tiền</button></div>`
+        <div class="btn-row"><button class="btn ghost" data-act="addWallet">+ Thêm ví</button><button class="btn ghost" data-act="addTx" data-type="transfer">🔁 Chuyển tiền</button></div>
+        <div class="btn-row"><button class="btn ghost" data-act="openImport">📥 Nhập sao kê ngân hàng (Excel, CSV)</button></div>`
       ) +
       h.section(
         "Danh mục",
         `<p class="hint">${cats("out").length} danh mục chi · ${cats("in").length} danh mục thu</p>
-        <div class="btn-row"><button class="btn ghost" data-act="manageCats">Sửa danh mục</button></div>`
+        <div class="btn-row"><button class="btn ghost" data-act="manageCats">Sửa danh mục</button><button class="btn ghost" data-act="manageRules">Quy tắc tự phân loại (${S.all("rules").length})</button></div>`
       )
     );
   }

@@ -1,4 +1,4 @@
-# App Quản lý cá nhân: Hướng dẫn (phiên bản 1.1)
+# App Quản lý cá nhân: Hướng dẫn (phiên bản 1.2)
 
 App chạy trên trình duyệt và cài lên màn hình điện thoại như một app thật (PWA). Dữ liệu lưu ngay trên điện thoại, mở được khi không có mạng. Bạn có thể bật thêm sao lưu và đồng bộ sang Google Sheets của mình.
 
@@ -24,6 +24,24 @@ App chạy trên trình duyệt và cài lên màn hình điện thoại như m�
 - **Ngân sách**: hạn mức tổng và theo từng danh mục. Thanh màu xanh / vàng (≥ 80%) / đỏ (vượt). Vạch dọc cho biết hôm nay đang ở đâu trong tháng. Hiện số tiền còn được tiêu mỗi ngày. Có cảnh báo ngay khi ghi một khoản làm vượt ngưỡng.
 - **Ví**: tiền mặt, ngân hàng, ví điện tử, thẻ tín dụng, tiết kiệm, mỗi ví một số dư; xem tổng tài sản; sửa, thêm, xoá danh mục thu chi.
 - Màn hình **Hôm nay** có thêm thẻ **Chi tiêu**: chi hôm nay, chi tháng này, thanh ngân sách.
+
+**Nhập sao kê ngân hàng (phiên bản 1.2)**: Tiền → **Ví** → **📥 Nhập sao kê ngân hàng**
+1. Tải sao kê từ internet banking hoặc app ngân hàng dưới dạng **Excel (.xlsx)** hoặc **CSV**. File **.xls** được xuất từ trang web của ngân hàng thường cũng đọc được.
+2. Chọn file. App tự tìm dòng tiêu đề và các cột: ngày, nội dung, tiền ra (ghi nợ), tiền vào (ghi có), hoặc một cột số tiền có dấu âm, và số dư.
+3. App tự xếp từng khoản vào danh mục theo nội dung (Grab, Shopee, Highlands, Bách Hoá Xanh, EVN, Viettel, lương…). Bạn xem lại, sửa danh mục, bỏ chọn khoản không muốn nhập.
+4. Khi sửa danh mục, app hỏi có **nhớ quy tắc** không (ví dụ "AN CUOI" → Hiếu hỉ). Lần sau các khoản giống vậy sẽ tự xếp đúng. Xem và xoá quy tắc ở Tiền → Ví → *Quy tắc tự phân loại*.
+5. Bấm **Nhập**. Có thể chọn **cập nhật số dư ví** theo số dư cuối trong sao kê.
+
+Chống trùng:
+- Nhập lại cùng một file, hoặc hai sao kê có ngày gối nhau, sẽ không bị ghi hai lần.
+- Khoản trùng ngày và số tiền với khoản bạn đã **ghi tay** được đánh dấu ⚠️ và mặc định bỏ chọn.
+
+🔒 File được đọc ngay trên điện thoại, không gửi lên mạng. Chỉ các khoản bạn bấm nhập mới được lưu (và đồng bộ lên Google Sheet của bạn nếu bật đồng bộ).
+
+Giới hạn:
+- **Chưa đọc được PDF.**
+- File .xls đời cũ (dạng nhị phân) cần mở bằng Excel hoặc Google Sheets rồi lưu lại dạng .xlsx.
+- Mỗi ngân hàng xuất file một kiểu. Nếu app không tự nhận ra cột, mở mục *Cột dữ liệu* để chọn tay.
 
 > **Lần đầu dùng phần Tiền:** vào tab Tiền → **Ví** → chạm vào từng ví để nhập **số dư hiện có**, rồi thêm các tài khoản ngân hàng / ví điện tử của bạn. Từ đó số dư tự cộng trừ theo các khoản thu chi.
 

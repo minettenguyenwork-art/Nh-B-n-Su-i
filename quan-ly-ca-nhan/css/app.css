@@ -475,3 +475,44 @@ main { max-width: 640px; margin: 0 auto; padding: 4px 14px 24px; }
 .confirm-box p { margin: 0 0 6px; font-size: 16px; font-weight: 550; }
 .confirm-box .btn { flex: 1; }
 .btn.danger-bg { background: var(--danger); color: #fff; }
+
+/* =========================================================
+ * NHẬP SAO KÊ
+ * ========================================================= */
+.imp-stats { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; margin: 10px 0 4px; }
+.imp-adjust { margin-top: 10px; font-size: 14px !important; align-items: flex-start !important; }
+.imp-adjust input { margin-top: 2px; flex: none; }
+.map-form { margin-top: 8px; gap: 8px; }
+.imp-list { margin-bottom: 84px; padding-top: 4px; padding-bottom: 4px; }
+.imp-row { display: flex; gap: 10px; padding: 12px 2px; border-bottom: 1px solid var(--line); }
+.imp-row:last-of-type { border-bottom: 0; }
+.imp-row.off .imp-main { opacity: 0.45; }
+.imp-check input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--primary); }
+.imp-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.imp-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.imp-desc { font-size: 14px; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.imp-main select {
+  width: 100%; min-height: 42px; padding: 8px 10px; border-radius: 12px; border: 1.5px solid var(--line);
+  background: var(--bg); color: var(--text); font-size: 15px;
+}
+.imp-badge { font-size: 12.5px; color: var(--muted); }
+.imp-badge.warn { color: #b26a00; }
+.imp-badge.q { color: var(--danger); }
+.imp-badge.ok { color: var(--primary); }
+@media (prefers-color-scheme: dark) { .imp-badge.warn { color: var(--warn); } }
+.rule-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px;
+  background: var(--primary-soft); border-radius: 12px; padding: 8px 10px;
+}
+.rule-bar input {
+  flex: 1 1 120px; min-width: 0; min-height: 36px; padding: 4px 10px; border-radius: 10px;
+  border: 1.5px solid var(--line); background: var(--card); color: var(--text); font-size: 16px; font-weight: 600;
+}
+.rule-bar .btn { min-height: 36px; padding: 0 14px; background: var(--primary); color: #fff; }
+.imp-bar {
+  position: fixed; left: 0; right: 0; bottom: calc(64px + var(--safe-b)); z-index: 18;
+  max-width: 640px; margin: 0 auto; display: flex; gap: 10px; padding: 10px 14px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.imp-bar .btn.ghost { flex: none; }

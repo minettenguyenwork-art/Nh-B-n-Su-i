@@ -8,7 +8,7 @@
 const MAT_KHAU = "doi-mat-khau-nay";
 
 const TAB_DATA = "_data"; // app dùng tab này, đừng sửa tay
-const KINDS = ["tasks", "events", "habits", "logs", "wallets", "categories", "txns", "budgets"];
+const KINDS = ["tasks", "events", "habits", "logs", "wallets", "categories", "txns", "budgets", "rules"];
 
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);

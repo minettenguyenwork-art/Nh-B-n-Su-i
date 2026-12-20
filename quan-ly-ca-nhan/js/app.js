@@ -399,7 +399,7 @@
       `<p class="hint">Xoá toàn bộ dữ liệu trên máy này. Nếu đã đồng bộ, lần đồng bộ sau sẽ tải lại dữ liệu từ Google Sheets.</p>
       <button class="btn ghost danger-t" data-act="resetAll">Xoá dữ liệu trên máy này</button>`
     )}
-    <p class="muted small center">Quản lý cá nhân · phiên bản 1.1</p>`;
+    <p class="muted small center">Quản lý cá nhân · phiên bản 1.2</p>`;
   }
 
   /* =========================================================
@@ -751,6 +751,7 @@
 
   // Nối phần Tài chính (js/finance.js)
   window.Finance.init({ S, D, ui, acts, esc, toast, openSheet, closeSheet, section, empty, render, go });
+  window.Importer.init({ S, D, ui, acts, esc, toast, openSheet, closeSheet, section, empty, render, go });
 
   function shiftMonth(n) {
     const [y, m] = ui.calMonth.split("-").map(Number);
@@ -787,6 +788,7 @@
     tasks: ["Việc cần làm", viewTasks],
     habits: ["Thói quen", viewHabits],
     money: ["Tiền", () => window.Finance.view()],
+    import: ["Nhập sao kê", () => window.Importer.view()],
     settings: ["Cài đặt", viewSettings],
   };
 
@@ -807,7 +809,7 @@
     }
     $("#main").innerHTML = fn();
     document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("on", b.dataset.view === ui.view));
-    $("#fab").hidden = ui.view === "settings";
+    $("#fab").hidden = ui.view === "settings" || ui.view === "import";
     updateSyncBadge();
   }
 

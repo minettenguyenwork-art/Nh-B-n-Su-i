@@ -4,7 +4,7 @@
  * ========================================================= */
 (function () {
   const STORAGE_KEY = "qlcn.v1";
-  const KINDS = ["tasks", "events", "habits", "logs", "wallets", "categories", "txns", "budgets"];
+  const KINDS = ["tasks", "events", "habits", "logs", "wallets", "categories", "txns", "budgets", "rules"];
 
   /* ---------- Tiện ích ngày giờ ---------- */
   const pad = (n) => String(n).padStart(2, "0");
@@ -63,6 +63,7 @@
       categories: [],
       txns: [],
       budgets: [],
+      rules: [],
       settings: { syncUrl: "", syncKey: "", autoSync: true, lastSync: 0 },
     };
   }
@@ -121,6 +122,20 @@
       else list.push(item);
       Store.save();
       return item;
+    },
+    // Thêm/sửa nhiều mục cùng lúc (nhập sao kê), chỉ lưu và vẽ lại 1 lần
+    upsertMany(kind, objs) {
+      const list = Store.state[kind];
+      const now = Date.now();
+      objs.forEach((obj) => {
+        if (!obj.id) obj.id = uid();
+        const i = list.findIndex((x) => x.id === obj.id);
+        const item = Object.assign(i >= 0 ? list[i] : { createdAt: now }, obj, { updatedAt: now });
+        delete item.deleted;
+        if (i >= 0) list[i] = item;
+        else list.push(item);
+      });
+      Store.save();
     },
     remove(kind, id) {
       const item = Store.state[kind].find((x) => x.id === id);
