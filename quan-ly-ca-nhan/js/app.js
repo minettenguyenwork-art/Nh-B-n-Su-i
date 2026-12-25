@@ -370,7 +370,18 @@
     const s = S.state.settings;
     const last = s.lastSync ? new Date(s.lastSync).toLocaleString("vi-VN") : "chưa lần nào";
     const counts = `${S.all("tasks").length} việc · ${S.all("events").length} lịch hẹn · ${S.all("habits").length} thói quen · ${S.all("txns").length} khoản thu chi`;
+    const curTheme = s.theme || "ice";
     return `
+    ${section(
+      Icon.inline("i:sparkle") + " Màu chủ đạo",
+      `<p class="hint">Chạm vào một màu để đổi màu chính của app. Màu được lưu trên máy này.</p>
+      <div class="theme-pick">${Theme.list
+        .map(
+          (t) => `<button class="theme-sw ${t.id === curTheme ? "on" : ""}" style="--sw:${t.sw};--sw-t:${t.text}" data-act="setTheme" data-id="${t.id}" aria-pressed="${t.id === curTheme}">
+            <b>${t.name}</b><span>${t.hex}</span></button>`
+        )
+        .join("")}</div>`
+    )}
     ${section(
       Icon.inline("i:cloud") + " Đồng bộ Google Sheets",
       `<p class="hint">Dữ liệu luôn được lưu trên điện thoại. Khi bật đồng bộ, dữ liệu sẽ được sao lưu sang Google Sheets của bạn, và bạn có thể mở app trên máy khác. Xem cách lấy link trong file <b>HUONG-DAN.md</b>.</p>
@@ -400,7 +411,7 @@
       `<p class="hint">Xoá toàn bộ dữ liệu trên máy này. Nếu đã đồng bộ, lần đồng bộ sau sẽ tải lại dữ liệu từ Google Sheets.</p>
       <button class="btn ghost danger-t" data-act="resetAll">Xoá dữ liệu trên máy này</button>`
     )}
-    <p class="muted small center">Quản lý cá nhân · phiên bản 1.5</p>`;
+    <p class="muted small center">Quản lý cá nhân · phiên bản 1.6</p>`;
   }
 
   /* =========================================================
@@ -736,6 +747,12 @@
     },
     sync() {
       doSync(true);
+    },
+    setTheme(d) {
+      S.state.settings.theme = Theme.apply(d.id);
+      S.save(true);
+      render();
+      toast("Đã đổi màu chủ đạo");
     },
     settings() {
       go(ui.view === "settings" ? "today" : "settings");

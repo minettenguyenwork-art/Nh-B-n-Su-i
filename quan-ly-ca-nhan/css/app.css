@@ -1,66 +1,81 @@
 /* =========================================================
- * GIAO DIỆN "KÍNH MỜ XANH BĂNG"
- * Kính dày, mờ đục (frosted) nổi trên nền loang xanh xám như
- * sương núi tuyết. Tông xanh băng, trắng, xanh đá (slate).
- * Ô đang chọn: viên thuốc màu mực đậm. Đổi màu ở đây.
+ * GIAO DIỆN KÍNH MỜ + BẢNG MÀU CHỦ ĐẠO
+ * Mỗi bảng màu chỉ cần 3 màu gốc:
+ *   --th      màu chủ đạo (khối số dư, biểu tượng, chữ nhấn)
+ *   --th-soft tông nền nhạt đi kèm
+ *   --th-ink  màu mực đậm (chữ, nút chính, ô đang chọn)
+ * Mọi màu còn lại được pha từ 3 màu này. Chọn bảng màu trong Cài đặt.
  * ========================================================= */
+:root, [data-theme="ice"] { --th: #4f6d94; --th-soft: #c5d3e2; --th-ink: #1f2b3a; }
+[data-theme="charcoal"] { --th: #3c3c3c; --th-soft: #d9d8d5; --th-ink: #232323; }
+[data-theme="slate"]    { --th: #6b7b84; --th-soft: #cfd8dc; --th-ink: #263036; }
+[data-theme="pine"]     { --th: #2d4530; --th-soft: #cdd6c6; --th-ink: #1c2a1e; }
+[data-theme="sand"]     { --th: #8a8065; --th-soft: #e1dbc9; --th-ink: #37322a; }
+[data-theme="earth"]    { --th: #5e4b3b; --th-soft: #ddd0c3; --th-ink: #2c2219; }
+
 :root {
-  --primary: #1f2b3a;          /* mực đậm: nút chính, ô đang chọn */
-  --on-primary: #f4f8fc;
-  --accent: #4f6d94;           /* xanh đá */
+  --primary: var(--th-ink);
+  --on-primary: #f6f7f8;
+  --accent: color-mix(in srgb, var(--th) 88%, var(--th-ink));
+  --text: var(--th-ink);
+  --muted: color-mix(in srgb, var(--th-ink) 62%, #ffffff);
   --primary-soft: rgba(255, 255, 255, 0.5);
-  --bg: rgba(255, 255, 255, 0.55);     /* ô nhỏ bên trong thẻ */
+  --bg: rgba(255, 255, 255, 0.55);
   --field: rgba(255, 255, 255, 0.6);
   --card: rgba(255, 255, 255, 0.38);
   --card-strong: rgba(255, 255, 255, 0.62);
-  --tint: linear-gradient(150deg, rgba(92, 120, 156, 0.78), rgba(54, 79, 112, 0.72)); /* kính xanh đá */
-  --sheet: rgba(240, 245, 250, 0.82);
-  --bar: rgba(232, 239, 246, 0.78);   /* thanh trên/dưới: kính đục hơn */
+  --tint: linear-gradient(150deg, color-mix(in srgb, color-mix(in srgb, var(--th) 78%, #ffffff) 80%, transparent),
+    color-mix(in srgb, color-mix(in srgb, var(--th) 85%, #000000) 76%, transparent));
+  --sheet: color-mix(in srgb, color-mix(in srgb, var(--th-soft) 35%, #ffffff) 84%, transparent);
+  --bar: color-mix(in srgb, color-mix(in srgb, var(--th-soft) 40%, #ffffff) 80%, transparent);
   --glass-edge: rgba(255, 255, 255, 0.55);
   --glass-hi: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -1px 0 rgba(255, 255, 255, 0.15);
   --glass-blur: blur(28px) saturate(170%);
-  --text: #1f2b3a;
-  --muted: #6b7a8c;
-  --line: rgba(40, 62, 90, 0.1);
+  --line: color-mix(in srgb, var(--th-ink) 11%, transparent);
+  --shade: color-mix(in srgb, var(--th-ink) 22%, transparent);
   --danger: #c4474a;
-  --inc: #2f7a6a;
+  --inc: #2f7a5a;
   --radius: 26px;
-  --shadow: 0 1px 2px rgba(30, 50, 80, 0.04), 0 14px 34px rgba(30, 50, 80, 0.1);
+  --shadow: 0 1px 2px color-mix(in srgb, var(--th-ink) 5%, transparent), 0 14px 34px color-mix(in srgb, var(--th-ink) 11%, transparent);
   --sky: radial-gradient(60% 34% at 88% 6%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 70%),
-    radial-gradient(55% 30% at 6% 24%, rgba(120, 150, 190, 0.55) 0%, rgba(120, 150, 190, 0) 70%),
-    radial-gradient(70% 34% at 100% 52%, rgba(86, 116, 155, 0.5) 0%, rgba(86, 116, 155, 0) 70%),
+    radial-gradient(55% 30% at 6% 24%, color-mix(in srgb, var(--th) 50%, transparent) 0%, transparent 70%),
+    radial-gradient(70% 34% at 100% 52%, color-mix(in srgb, var(--th) 45%, transparent) 0%, transparent 70%),
     radial-gradient(60% 30% at 0% 80%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 70%),
-    radial-gradient(70% 30% at 70% 100%, rgba(108, 136, 172, 0.55) 0%, rgba(108, 136, 172, 0) 70%),
-    linear-gradient(180deg, #eaf0f6 0%, #d7e1ec 45%, #c5d3e2 100%);
+    radial-gradient(70% 30% at 70% 100%, color-mix(in srgb, var(--th) 48%, transparent) 0%, transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--th-soft) 35%, #ffffff) 0%, color-mix(in srgb, var(--th-soft) 75%, #ffffff) 45%, var(--th-soft) 100%);
+  --page: var(--th-soft);
   --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-t: env(safe-area-inset-top, 0px);
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --primary: #e6eef7;
-    --on-primary: #16202c;
-    --accent: #8fb0d8;
-    --primary-soft: rgba(220, 235, 255, 0.1);
-    --bg: rgba(220, 235, 255, 0.07);
-    --field: rgba(220, 235, 255, 0.07);
-    --card: rgba(34, 48, 66, 0.42);
-    --card-strong: rgba(40, 56, 76, 0.62);
-    --tint: linear-gradient(150deg, rgba(88, 118, 158, 0.55), rgba(48, 70, 100, 0.5));
-    --sheet: rgba(24, 33, 46, 0.9);
-    --bar: rgba(20, 29, 41, 0.8);
-    --glass-edge: rgba(200, 222, 255, 0.12);
-    --glass-hi: inset 0 1px 0 rgba(220, 235, 255, 0.12);
-    --text: #e8eef6;
-    --muted: #93a3b6;
-    --line: rgba(200, 222, 255, 0.1);
+    --night: color-mix(in srgb, var(--th) 22%, #0b0d10);
+    --primary: color-mix(in srgb, var(--th-soft) 55%, #ffffff);
+    --on-primary: var(--night);
+    --accent: color-mix(in srgb, var(--th) 45%, #ffffff);
+    --text: color-mix(in srgb, var(--th-soft) 25%, #ffffff);
+    --muted: color-mix(in srgb, var(--th-soft) 55%, #6f7378);
+    --primary-soft: color-mix(in srgb, var(--th-soft) 10%, transparent);
+    --bg: color-mix(in srgb, var(--th-soft) 7%, transparent);
+    --field: color-mix(in srgb, var(--th-soft) 7%, transparent);
+    --card: color-mix(in srgb, color-mix(in srgb, var(--th) 30%, #161a1f) 45%, transparent);
+    --card-strong: color-mix(in srgb, color-mix(in srgb, var(--th) 35%, #1a1e24) 65%, transparent);
+    --tint: linear-gradient(150deg, color-mix(in srgb, var(--th) 60%, transparent), color-mix(in srgb, color-mix(in srgb, var(--th) 70%, #000000) 55%, transparent));
+    --sheet: color-mix(in srgb, color-mix(in srgb, var(--th) 18%, #12151a) 92%, transparent);
+    --bar: color-mix(in srgb, color-mix(in srgb, var(--th) 18%, #101317) 82%, transparent);
+    --glass-edge: color-mix(in srgb, var(--th-soft) 13%, transparent);
+    --glass-hi: inset 0 1px 0 color-mix(in srgb, var(--th-soft) 13%, transparent);
+    --line: color-mix(in srgb, var(--th-soft) 11%, transparent);
+    --shade: rgba(0, 0, 0, 0.45);
     --danger: #ff7b7e;
-    --inc: #7fd1bb;
+    --inc: #84d3a8;
     --shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
-    --sky: radial-gradient(60% 34% at 88% 6%, rgba(110, 145, 190, 0.45) 0%, rgba(110, 145, 190, 0) 70%),
-      radial-gradient(55% 30% at 6% 30%, rgba(60, 90, 130, 0.55) 0%, rgba(60, 90, 130, 0) 70%),
-      radial-gradient(60% 30% at 100% 70%, rgba(70, 100, 140, 0.4) 0%, rgba(70, 100, 140, 0) 70%),
-      linear-gradient(180deg, #18222f 0%, #121a25 55%, #0d131b 100%);
+    --sky: radial-gradient(60% 34% at 88% 6%, color-mix(in srgb, var(--th) 55%, transparent) 0%, transparent 70%),
+      radial-gradient(55% 30% at 6% 30%, color-mix(in srgb, var(--th) 45%, transparent) 0%, transparent 70%),
+      radial-gradient(60% 30% at 100% 70%, color-mix(in srgb, var(--th) 35%, transparent) 0%, transparent 70%),
+      linear-gradient(180deg, color-mix(in srgb, var(--th) 30%, #11151a) 0%, var(--night) 55%, color-mix(in srgb, var(--th) 12%, #07090b) 100%);
+    --page: var(--night);
   }
 }
 
@@ -216,7 +231,7 @@ main { max-width: 640px; margin: 0 auto; padding: 4px 14px 24px; }
   flex: none; padding: 8px 14px; border-radius: 99px; background: var(--card);
   font-size: 14px; font-weight: 600; color: var(--muted); box-shadow: var(--shadow);
 }
-.seg button.on { background: var(--text); color: var(--bg); }
+.seg button.on { background: var(--text); color: var(--on-primary); }
 
 .matrix { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .quad {
@@ -358,7 +373,7 @@ main { max-width: 640px; margin: 0 auto; padding: 4px 14px 24px; }
 #toast {
   position: fixed; left: 50%; bottom: calc(150px + var(--safe-b)); z-index: 60;
   transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
-  background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: 99px;
+  background: var(--text); color: var(--on-primary); padding: 10px 18px; border-radius: 99px;
   font-size: 14px; font-weight: 600; transition: 0.2s; max-width: 90vw; text-align: center;
 }
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -440,7 +455,7 @@ main { max-width: 640px; margin: 0 auto; padding: 4px 14px 24px; }
 .chart .hit.on { fill: var(--text); fill-opacity: 0.06; }
 .chart .tip {
   position: absolute; bottom: calc(100% + 4px); z-index: 2; pointer-events: none;
-  background: var(--text); color: var(--bg); font-size: 12.5px; line-height: 1.4;
+  background: var(--text); color: var(--on-primary); font-size: 12.5px; line-height: 1.4;
   padding: 7px 10px; border-radius: 10px; white-space: nowrap; font-variant-numeric: tabular-nums;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
 }
@@ -499,7 +514,7 @@ main { max-width: 640px; margin: 0 auto; padding: 4px 14px 24px; }
 #sheetForm[data-type="transfer"] label > span.only-transfer { display: inline; }
 .seg.in-sheet { margin: 0 0 8px; padding: 0; }
 .seg.in-sheet button { box-shadow: none; background: var(--bg); }
-.seg.in-sheet button.on { background: var(--text); color: var(--bg); }
+.seg.in-sheet button.on { background: var(--text); color: var(--on-primary); }
 .tbl-wrap summary { font-size: 14px; font-weight: 600; color: var(--primary); padding: 8px 0 2px; cursor: pointer; }
 .tbl tr.th td { font-weight: 700; color: var(--muted); font-size: 12px; }
 .tbl td:nth-child(2):not(:last-child) { text-align: right; }
@@ -560,13 +575,12 @@ main { max-width: 640px; margin: 0 auto; padding: 4px 14px 24px; }
  * ========================================================= */
 body {
   font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-  background: #d7e1ec;
+  background: var(--page);
 }
 body::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background: var(--sky);
 }
-@media (prefers-color-scheme: dark) { body { background: #121a25; } }
 
 /* Lớp kính dùng chung */
 .topbar .icon-btn, .tabbar, .card, .seg button, .hero, .money-hero, .habit, .hchip,
@@ -597,7 +611,7 @@ body::before {
 .hero .stat { background: var(--card-strong); border: 1px solid var(--glass-edge); box-shadow: var(--glass-hi); }
 .hero .stat b { font-weight: 300; font-size: 26px; }
 .hero .stat span { opacity: 1; color: var(--muted); }
-.hero .progress { background: rgba(40, 62, 90, 0.1); }
+.hero .progress { background: color-mix(in srgb, var(--th-ink) 10%, transparent); }
 .hero .progress i { background: var(--accent); }
 .hero-sub { opacity: 1; color: var(--muted); }
 .next { background: var(--primary); color: var(--on-primary); }
@@ -609,7 +623,7 @@ body::before {
 /* Khối tiền: kính nhuộm xanh đá, chữ trắng (như thẻ màu trong ảnh) */
 .money-hero {
   background: var(--tint); border: 1px solid rgba(255, 255, 255, 0.3);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 16px 36px rgba(40, 62, 92, 0.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 16px 36px color-mix(in srgb, var(--th-ink) 25%, transparent);
 }
 .mh-bal b { font-weight: 300; letter-spacing: -0.02em; }
 .money-hero .stat b { font-weight: 400; }
@@ -618,7 +632,7 @@ body::before {
 /* Nút */
 .btn { color: var(--on-primary); font-weight: 600; }
 .btn.ghost, .mini { background: var(--card-strong); color: var(--text); border: 1px solid var(--glass-edge); }
-.fab { color: var(--on-primary); box-shadow: 0 12px 28px rgba(20, 32, 48, 0.32); }
+.fab { color: var(--on-primary); box-shadow: 0 12px 28px color-mix(in srgb, var(--th-ink) 32%, transparent); }
 .seg button { background: var(--card); border: 1px solid var(--glass-edge); box-shadow: var(--glass-hi); }
 .seg button.on, .seg.in-sheet button.on { background: var(--primary); color: var(--on-primary); border-color: transparent; }
 .rule-bar .btn, .days input:checked + span { color: var(--on-primary); }
@@ -639,7 +653,7 @@ body::before {
 .form .amount-box input.money-input { background: none; }
 
 /* Bảng nhập liệu, hộp xác nhận */
-#backdrop { background: rgba(20, 34, 52, 0.28); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+#backdrop { background: color-mix(in srgb, var(--th-ink) 28%, transparent); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
 #sheet, .confirm-box { background: var(--sheet); border: 1px solid var(--glass-edge); box-shadow: var(--glass-hi); }
 #sheet { border-bottom: 0; }
 .imp-bar { background: var(--card); }
@@ -653,13 +667,13 @@ body::before {
  * BIỂU TƯỢNG 3D (xem js/icons.js)
  * ========================================================= */
 :root {
-  --ig-s1: #a9c0dc; --ig-s2: #3f5f88;     /* hình xanh đá trên ô trắng */
+  --ig-s1: color-mix(in srgb, var(--th) 42%, #ffffff); --ig-s2: color-mix(in srgb, var(--th) 88%, #000000);
   --ig-w1: #ffffff; --ig-w2: #d2deec;     /* hình trắng trên ô xanh đá */
-  --if-rim: rgba(18, 36, 64, 0.32);
-  --if-shadow: rgba(30, 52, 84, 0.32);
+  --if-rim: color-mix(in srgb, var(--th-ink) 32%, transparent);
+  --if-shadow: color-mix(in srgb, var(--th-ink) 32%, transparent);
 }
 @media (prefers-color-scheme: dark) {
-  :root { --ig-s1: #e3edf9; --ig-s2: #8aa7cc; --if-rim: rgba(0, 0, 0, 0.35); --if-shadow: rgba(0, 0, 0, 0.45); }
+  :root { --ig-s1: color-mix(in srgb, var(--th-soft) 30%, #ffffff); --ig-s2: color-mix(in srgb, var(--th) 50%, #ffffff); --if-rim: rgba(0, 0, 0, 0.35); --if-shadow: rgba(0, 0, 0, 0.45); }
 }
 .ig-s1 { stop-color: var(--ig-s1); } .ig-s2 { stop-color: var(--ig-s2); }
 .ig-w1 { stop-color: var(--ig-w1); } .ig-w2 { stop-color: var(--ig-w2); }
@@ -672,21 +686,21 @@ span.i3d {
   --s: 42px;
   width: var(--s); height: var(--s); flex: none; padding: 0; border: 0; min-height: 0;
   display: inline-grid; place-items: center; border-radius: calc(var(--s) * 0.34);
-  background: linear-gradient(155deg, #ffffff 0%, #f1f5f9 50%, #dde6f0 100%);
-  box-shadow: inset 0 1.5px 0 #fff, inset 0 -3px 6px rgba(70, 100, 140, 0.13), 0 7px 14px -6px rgba(36, 58, 90, 0.3);
+  background: linear-gradient(155deg, #ffffff 0%, color-mix(in srgb, var(--th-soft) 18%, #ffffff) 50%, color-mix(in srgb, var(--th-soft) 60%, #ffffff) 100%);
+  box-shadow: inset 0 1.5px 0 #fff, inset 0 -3px 6px color-mix(in srgb, var(--th-ink) 13%, transparent), 0 7px 14px -6px color-mix(in srgb, var(--th-ink) 30%, transparent);
 }
 span.i3d .ic3 { width: 62%; height: 62%; }
 span.i3d.dark {
-  background: linear-gradient(155deg, #98b1cf 0%, #5f7ea6 55%, #46648d 100%);
-  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.5), inset 0 -4px 8px rgba(16, 34, 62, 0.28), 0 9px 18px -7px rgba(36, 58, 90, 0.55);
+  background: linear-gradient(155deg, color-mix(in srgb, var(--th) 62%, #ffffff) 0%, color-mix(in srgb, var(--th) 90%, #ffffff) 55%, color-mix(in srgb, var(--th) 88%, #000000) 100%);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.5), inset 0 -4px 8px color-mix(in srgb, var(--th-ink) 28%, transparent), 0 9px 18px -7px color-mix(in srgb, var(--th-ink) 55%, transparent);
 }
-span.i3d.xs { --s: 24px; box-shadow: inset 0 1px 0 #fff, 0 3px 6px -3px rgba(36, 58, 90, 0.35); }
+span.i3d.xs { --s: 24px; box-shadow: inset 0 1px 0 #fff, 0 3px 6px -3px color-mix(in srgb, var(--th-ink) 35%, transparent); }
 span.i3d.sm { --s: 34px; }
 span.i3d.lg { --s: 64px; }
 .i3d-emo { font-size: calc(var(--s, 40px) * 0.5); font-weight: 400; line-height: 1; }
 @media (prefers-color-scheme: dark) {
-  span.i3d { background: linear-gradient(155deg, rgba(120, 150, 190, 0.32), rgba(60, 86, 120, 0.25)); box-shadow: inset 0 1px 0 rgba(220, 235, 255, 0.18), 0 8px 16px -8px rgba(0, 0, 0, 0.6); }
-  span.i3d.dark { background: linear-gradient(155deg, #7f9cc2, #47658e); }
+  span.i3d { background: linear-gradient(155deg, color-mix(in srgb, var(--th) 40%, transparent), color-mix(in srgb, var(--th) 25%, transparent)); box-shadow: inset 0 1px 0 rgba(220, 235, 255, 0.18), 0 8px 16px -8px rgba(0, 0, 0, 0.6); }
+  span.i3d.dark { background: linear-gradient(155deg, color-mix(in srgb, var(--th) 70%, #ffffff), color-mix(in srgb, var(--th) 90%, #000000)); }
 }
 
 /* Nút trên cùng: hình 3D nhỏ */
@@ -703,3 +717,22 @@ span.i3d.lg { --s: 64px; }
 .qbtn { grid-template-columns: 48px 1fr; }
 .hchip { padding-left: 6px; }
 .idea .i3d { margin-bottom: 2px; }
+
+
+/* =========================================================
+ * CHỌN BẢNG MÀU (Cài đặt)
+ * ========================================================= */
+.theme-pick { display: flex; flex-direction: column; gap: 10px; }
+.theme-sw {
+  position: relative; display: flex; flex-direction: column; justify-content: center; gap: 2px; text-align: left;
+  min-height: 74px; padding: 12px 20px; border-radius: 18px; background: var(--sw); color: var(--sw-t);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 18px -8px var(--shade);
+}
+.theme-sw b { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400; font-size: 22px; letter-spacing: 0.01em; }
+.theme-sw span { font: 600 12px/1 ui-monospace, Menlo, monospace; letter-spacing: 0.08em; opacity: 0.8; }
+.theme-sw.on::after {
+  content: "✓"; position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
+  width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--sw-t); color: var(--sw); font-weight: 700;
+}
+.theme-sw.on { outline: 3px solid var(--accent); outline-offset: 3px; }
