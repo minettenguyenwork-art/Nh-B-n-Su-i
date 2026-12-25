@@ -98,7 +98,7 @@
     const meta = [];
     if (t.due) meta.push(`<span class="${overdue ? "danger" : ""}">${overdue ? "Quá hạn · " : ""}${D.short(t.due)}${t.time ? " " + t.time : ""}</span>`);
     meta.push(`<span class="pri" style="--c:${p.color}">${p.short}</span>`);
-    if (t.note) meta.push(`<span class="muted">📝</span>`);
+    if (t.note) meta.push(`<span class="muted">${Icon.inline("i:note")}</span>`);
     return `<div class="row task ${t.done ? "done" : ""}" data-act="editTask" data-id="${t.id}">
       <button class="check" data-act="toggleTask" data-id="${t.id}" aria-label="Đánh dấu xong" style="--c:${p.color}"></button>
       <div class="row-main">
@@ -123,7 +123,7 @@
   }
 
   function empty(icon, text, act, btn) {
-    return `<div class="empty"><div class="empty-icon">${icon}</div><p>${text}</p>${
+    return `<div class="empty"><div class="empty-icon">${Icon.tile(icon, "lg dark")}</div><p>${text}</p>${
       act ? `<button class="btn ghost" data-act="${act}">${btn}</button>` : ""
     }</div>`;
   }
@@ -153,7 +153,7 @@
     const greet = hour < 11 ? "Chào buổi sáng" : hour < 14 ? "Chào buổi trưa" : hour < 18 ? "Chào buổi chiều" : "Chào buổi tối";
 
     const hero = `<section class="hero">
-      <div class="hero-greet">${greet} 👋</div>
+      <div class="hero-greet">${greet}</div>
       <div class="hero-date">${D.label(k)}</div>
       <div class="stats">
         <div class="stat"><b>${events.length}</b><span>lịch hẹn</span></div>
@@ -161,7 +161,7 @@
         <div class="stat"><b>${habitsDone}/${habits.length}</b><span>thói quen</span></div>
       </div>
       ${totalT ? `<div class="progress"><i style="width:${pct}%"></i></div><div class="hero-sub">Đã xong ${doneToday.length}/${totalT} việc hôm nay</div>` : ""}
-      ${next ? `<div class="next">⏰ Tiếp theo: <b>${esc(next.title)}</b> lúc ${next.start}</div>` : ""}
+      ${next ? `<div class="next">${Icon.inline("i:alarm")} Tiếp theo: <b>${esc(next.title)}</b> lúc ${next.start}</div>` : ""}
     </section>`;
 
     const evBody = events.length
@@ -181,7 +181,7 @@
           .map((h) => {
             const done = S.isHabitDone(h.id, k);
             return `<button class="hchip ${done ? "on" : ""}" style="--c:${h.color || COLORS[0]}" data-act="toggleHabit" data-id="${h.id}" data-date="${k}">
-              <span>${esc(h.icon || "⭐")}</span>${esc(h.name)}</button>`;
+              ${Icon.tile(h.icon || "⭐", "xs")}${esc(h.name)}</button>`;
           })
           .join("")}</div>`
       : empty("🌱", "Xây dựng thói quen tốt mỗi ngày.", "goHabits", "Tạo thói quen");
@@ -323,7 +323,7 @@
       return section(
         "Thói quen",
         `<p class="hint">Chọn nhanh một gợi ý hoặc tự tạo thói quen của bạn.</p>
-        <div class="ideas">${HABIT_IDEAS.map((h, i) => `<button class="idea" data-act="addIdea" data-i="${i}"><span>${h.icon}</span>${esc(h.name)}</button>`).join("")}</div>
+        <div class="ideas">${HABIT_IDEAS.map((h, i) => `<button class="idea" data-act="addIdea" data-i="${i}">${Icon.tile(h.icon, "sm")}${esc(h.name)}</button>`).join("")}</div>
         <button class="btn" data-act="addHabit">+ Tự tạo thói quen</button>`
       );
     }
@@ -344,9 +344,9 @@
         const rate = sched ? Math.round((done / sched) * 100) : 0;
         return `<div class="habit" style="--c:${h.color || COLORS[0]}">
           <div class="habit-top" data-act="editHabit" data-id="${h.id}">
-            <span class="habit-icon">${esc(h.icon || "⭐")}</span>
+            <span class="habit-icon">${Icon.tile(h.icon || "⭐")}</span>
             <div class="row-main"><div class="row-title">${esc(h.name)}</div>
-            <div class="row-meta"><span>🔥 ${st} ngày liên tiếp</span><span class="muted">30 ngày: ${rate}%</span></div></div>
+            <div class="row-meta"><span>${Icon.inline("i:fire")} ${st} ngày liên tiếp</span><span class="muted">30 ngày: ${rate}%</span></div></div>
           </div>
           <div class="week">${days
             .map((d) => {
@@ -372,7 +372,7 @@
     const counts = `${S.all("tasks").length} việc · ${S.all("events").length} lịch hẹn · ${S.all("habits").length} thói quen · ${S.all("txns").length} khoản thu chi`;
     return `
     ${section(
-      "☁️ Đồng bộ Google Sheets",
+      Icon.inline("i:cloud") + " Đồng bộ Google Sheets",
       `<p class="hint">Dữ liệu luôn được lưu trên điện thoại. Khi bật đồng bộ, dữ liệu sẽ được sao lưu sang Google Sheets của bạn, và bạn có thể mở app trên máy khác. Xem cách lấy link trong file <b>HUONG-DAN.md</b>.</p>
       <form id="syncForm" class="form">
         <label>Link Apps Script (Web app URL)<input name="syncUrl" type="url" inputmode="url" placeholder="https://script.google.com/macros/s/.../exec" value="${esc(s.syncUrl)}"></label>
@@ -383,24 +383,24 @@
       </form>`
     )}
     ${section(
-      "💾 Sao lưu thủ công",
+      Icon.inline("i:save") + " Sao lưu thủ công",
       `<p class="hint">${counts}</p>
       <div class="btn-row"><button class="btn ghost" data-act="exportData">Tải file sao lưu</button>
       <label class="btn ghost file-btn">Khôi phục từ file<input type="file" accept="application/json,.json" id="importFile" hidden></label></div>`
     )}
     ${section(
-      "📲 Cài app lên điện thoại",
+      Icon.inline("i:phone") + " Cài app lên điện thoại",
       `<ul class="tips">
         <li><b>iPhone (Safari):</b> bấm nút Chia sẻ <span class="kbd">⬆︎</span> → <b>Thêm vào MH chính</b>.</li>
         <li><b>Android (Chrome):</b> bấm menu <span class="kbd">⋮</span> → <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b>.</li>
       </ul>`
     )}
     ${section(
-      "⚠️ Vùng nguy hiểm",
+      Icon.inline("i:warning") + " Vùng nguy hiểm",
       `<p class="hint">Xoá toàn bộ dữ liệu trên máy này. Nếu đã đồng bộ, lần đồng bộ sau sẽ tải lại dữ liệu từ Google Sheets.</p>
       <button class="btn ghost danger-t" data-act="resetAll">Xoá dữ liệu trên máy này</button>`
     )}
-    <p class="muted small center">Quản lý cá nhân · phiên bản 1.4</p>`;
+    <p class="muted small center">Quản lý cá nhân · phiên bản 1.5</p>`;
   }
 
   /* =========================================================
@@ -548,10 +548,9 @@
     openSheet(
       isNew ? "Thói quen mới" : "Sửa thói quen",
       `<form class="form" id="sheetForm">
-        <div class="two icon-name">
-          <input name="icon" maxlength="4" value="${esc(h.icon || "⭐")}" class="emoji" aria-label="Biểu tượng">
-          <input name="name" placeholder="Ví dụ: Đọc sách 20 trang" required maxlength="100" value="${esc(h.name)}" ${isNew ? "autofocus" : ""} class="big">
-        </div>
+        <input name="name" placeholder="Ví dụ: Đọc sách 20 trang" required maxlength="100" value="${esc(h.name)}" ${isNew ? "autofocus" : ""} class="big">
+        <div class="label">Biểu tượng</div>
+        ${Icon.picker("icon", h.icon || "i:star")}
         <div class="label">Những ngày trong tuần</div>
         <div class="days">${order
           .map((d) => `<label><input type="checkbox" name="days" value="${d}" ${days.includes(d) ? "checked" : ""}><span>${D.WD[d]}</span></label>`)
@@ -568,7 +567,7 @@
         S.upsert("habits", {
           id: h.id,
           name: fd.get("name").trim(),
-          icon: fd.get("icon").trim() || "⭐",
+          icon: (fd.get("icon") || "").trim() || "i:star",
           days: ds.length ? ds : [0, 1, 2, 3, 4, 5, 6],
           color: fd.get("color") || COLORS[0],
           startDate: h.startDate || D.today(),
@@ -583,10 +582,10 @@
     openSheet(
       "Thêm mới",
       `<div class="quick">
-        <button class="qbtn" data-act="addTx"><span>💰</span>Khoản thu chi<small>Ghi nhanh tiền vào, tiền ra</small></button>
-        <button class="qbtn" data-act="addTask" ${date ? `data-date="${date}"` : ""}><span>✅</span>Việc cần làm<small>Có hạn chót, mức ưu tiên</small></button>
-        <button class="qbtn" data-act="addEvent" ${date ? `data-date="${date}"` : ""}><span>📅</span>Lịch hẹn<small>Có giờ, có thể lặp lại</small></button>
-        <button class="qbtn" data-act="addHabit"><span>🌱</span>Thói quen<small>Theo dõi mỗi ngày</small></button>
+        <button class="qbtn" data-act="addTx">${Icon.tile("i:wallet", "dark")}Khoản thu chi<small>Ghi nhanh tiền vào, tiền ra</small></button>
+        <button class="qbtn" data-act="addTask" ${date ? `data-date="${date}"` : ""}>${Icon.tile("i:tasks", "dark")}Việc cần làm<small>Có hạn chót, mức ưu tiên</small></button>
+        <button class="qbtn" data-act="addEvent" ${date ? `data-date="${date}"` : ""}>${Icon.tile("i:calendar", "dark")}Lịch hẹn<small>Có giờ, có thể lặp lại</small></button>
+        <button class="qbtn" data-act="addHabit">${Icon.tile("i:plant", "dark")}Thói quen<small>Theo dõi mỗi ngày</small></button>
       </div>`
     );
   }
@@ -640,9 +639,9 @@
         openSheet(
           "Xoá lịch hẹn lặp lại",
           `<div class="quick">
-            <button class="qbtn" data-act="deleteOne" data-id="${ev.id}" data-date="${d.date}"><span>1️⃣</span>Chỉ ngày ${D.short(d.date)}</button>
-            <button class="qbtn" data-act="deleteFrom" data-id="${ev.id}" data-date="${d.date}"><span>⏭️</span>Từ ngày này trở đi</button>
-            <button class="qbtn danger-t" data-act="deleteAll" data-id="${ev.id}"><span>🗑️</span>Tất cả các lần</button>
+            <button class="qbtn" data-act="deleteOne" data-id="${ev.id}" data-date="${d.date}">${Icon.tile("i:calcheck")}Chỉ ngày ${D.short(d.date)}</button>
+            <button class="qbtn" data-act="deleteFrom" data-id="${ev.id}" data-date="${d.date}">${Icon.tile("i:calendar")}Từ ngày này trở đi</button>
+            <button class="qbtn danger-t" data-act="deleteAll" data-id="${ev.id}">${Icon.tile("i:trash")}Tất cả các lần</button>
           </div>`
         );
         return;
@@ -751,6 +750,8 @@
   };
 
   // Nối phần Tài chính (js/finance.js)
+  Icon.inject();
+  Icon.hydrate();
   window.Finance.init({ S, D, ui, acts, esc, toast, openSheet, closeSheet, section, empty, render, go });
   window.Importer.init({ S, D, ui, acts, esc, toast, openSheet, closeSheet, section, empty, render, go });
 

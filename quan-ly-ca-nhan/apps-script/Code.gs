@@ -78,7 +78,7 @@ function writeReadable_(items) {
 
   const catName = {}, walletName = {};
   alive.forEach(function (x) {
-    if (x.kind === "categories") catName[x.id] = (x.icon || "") + " " + x.name;
+    if (x.kind === "categories") catName[x.id] = iconText(x.icon) + x.name;
     if (x.kind === "wallets") walletName[x.id] = x.name;
   });
   const LOAI = { out: "Chi", in: "Thu", transfer: "Chuyển ví" };
@@ -95,7 +95,7 @@ function writeReadable_(items) {
   put("Thói quen", ["Thói quen", "Số ngày đã làm", "Lần gần nhất"],
     habits.map(function (h) {
       const mine = logs.filter(function (l) { return l.habitId === h.id; }).map(function (l) { return l.date; }).sort();
-      return [(h.icon || "") + " " + h.name, mine.length, mine.length ? mine[mine.length - 1] : ""];
+      return [iconText(h.icon) + h.name, mine.length, mine.length ? mine[mine.length - 1] : ""];
     }));
 }
 
@@ -130,4 +130,10 @@ function doPost(e) {
 
 function doGet() {
   return json_({ ok: true, message: "Link đồng bộ đang hoạt động. Hãy dán link này vào Cài đặt của app." });
+}
+
+/** Biểu tượng 3D của app lưu dạng "i:tên" → không ghi ra bảng; emoji thì giữ */
+function iconText(v) {
+  if (!v || String(v).indexOf("i:") === 0) return "";
+  return v + " ";
 }

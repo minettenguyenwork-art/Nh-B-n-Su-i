@@ -176,7 +176,7 @@
       cls = t.type === "in" ? "inc" : "exp";
     }
     return `<div class="row tx" data-act="editTx" data-id="${t.id}">
-      <span class="tx-icon">${h.esc(icon)}</span>
+      <span class="tx-icon">${Icon.tile(icon, t.type === "transfer" ? "dark" : "")}</span>
       <div class="row-main"><div class="row-title">${h.esc(title)}</div><div class="row-meta"><span>${h.esc(sub)}</span></div></div>
       <div class="amt ${cls}">${amt}</div>
     </div>`;
@@ -231,7 +231,7 @@
     if (ui.moneyCat) {
       const c = cat(ui.moneyCat);
       items = list.filter((t) => t.categoryId === ui.moneyCat);
-      filter = `<div class="filter-chip">Đang lọc: ${h.esc(c.icon + " " + c.name)} <button data-act="mClearCat" aria-label="Bỏ lọc">✕</button></div>`;
+      filter = `<div class="filter-chip">Đang lọc: ${Icon.label(c.icon, c.name)} <button data-act="mClearCat" aria-label="Bỏ lọc">✕</button></div>`;
     }
     if (!items.length)
       return `<section class="card">${filter}${h.empty("🧾", "Chưa có khoản thu chi nào trong tháng này.", "addTx", "+ Ghi khoản chi")}<div class="btn-row"><button class="btn ghost" data-act="openImport">📥 Nhập từ sao kê ngân hàng</button></div></section>`;
@@ -276,7 +276,7 @@
       ? bc
           .map(
             (r) => `<button class="cat-bar" data-act="mFilterCat" data-id="${r.cat.id}">
-          <span class="cb-icon">${h.esc(r.cat.icon)}</span>
+          <span class="cb-icon">${Icon.tile(r.cat.icon, "sm")}</span>
           <span class="cb-main"><span class="cb-top"><span>${h.esc(r.cat.name)}</span><b>${money(r.value)}</b></span>
           <span class="cb-track"><i style="width:${((r.value / top) * 100).toFixed(1)}%"></i></span></span>
           <span class="cb-pct">${Math.round((r.value / (s.out || 1)) * 100)}%</span>
@@ -320,7 +320,7 @@
     const bi = byCategory(list, "in");
     const incRows = bi.length
       ? `<table class="tbl">${bi
-          .map((r) => `<tr><td>${h.esc(r.cat.icon + " " + r.cat.name)}</td><td>${money(r.value)}</td></tr>`)
+          .map((r) => `<tr><td>${Icon.label(r.cat.icon, r.cat.name)}</td><td>${money(r.value)}</td></tr>`)
           .join("")}<tr class="sum"><td>Tổng thu</td><td>${money(s.inc)}</td></tr></table>`
       : `<p class="muted">Tháng này chưa có khoản thu.</p>`;
 
@@ -365,7 +365,7 @@
         }</div>
       </div>`;
     } else {
-      top = `<div class="empty"><div class="empty-icon">🎯</div><p>Đặt hạn mức chi tiêu mỗi tháng để biết mình còn được tiêu bao nhiêu.</p>
+      top = `<div class="empty"><div class="empty-icon">${Icon.tile("i:target", "lg dark")}</div><p>Đặt hạn mức chi tiêu mỗi tháng để biết mình còn được tiêu bao nhiêu.</p>
         <button class="btn ghost" data-act="editBudget" data-cat="">Đặt ngân sách tổng</button></div>`;
     }
 
@@ -377,7 +377,7 @@
       .map(({ b, c, spent: sp }) => {
         const p = progress(sp, b.amount);
         return `<div class="bud" data-act="editBudget" data-cat="${c.id}">
-          <div class="bud-top"><span>${h.esc(c.icon + " " + c.name)}</span><span>${short(sp)} / ${short(b.amount)}</span></div>
+          <div class="bud-top"><span>${Icon.label(c.icon, c.name)}</span><span>${short(sp)} / ${short(b.amount)}</span></div>
           <div class="pwrap">${p.bar}<span class="today-mark" style="left:${(passed * 100).toFixed(1)}%"></span></div>
           ${p.status ? `<div class="bud-sub"><span>${p.status}</span></div>` : ""}
         </div>`;
@@ -402,7 +402,7 @@
         const t = WALLET_TYPES[w.type] || WALLET_TYPES.cash;
         const b = balance(w.id);
         return `<div class="row" data-act="editWallet" data-id="${w.id}">
-          <span class="tx-icon">${t.icon}</span>
+          <span class="tx-icon">${Icon.tile(t.icon)}</span>
           <div class="row-main"><div class="row-title">${h.esc(w.name)}</div><div class="row-meta"><span>${t.label}</span></div></div>
           <div class="amt ${b < 0 ? "exp" : ""}">${money(b)}</div>
         </div>`;
@@ -413,8 +413,8 @@
         "Ví & tài khoản",
         `<div class="list">${rows}</div>
         <div class="row total-row"><b>Tổng cộng</b><b>${money(totalBalance())}</b></div>
-        <div class="btn-row"><button class="btn ghost" data-act="addWallet">+ Thêm ví</button><button class="btn ghost" data-act="addTx" data-type="transfer">🔁 Chuyển tiền</button></div>
-        <div class="btn-row"><button class="btn ghost" data-act="openImport">📥 Nhập sao kê ngân hàng (Excel, CSV)</button></div>`
+        <div class="btn-row"><button class="btn ghost" data-act="addWallet">+ Thêm ví</button><button class="btn ghost" data-act="addTx" data-type="transfer">${Icon.inline("i:transfer")} Chuyển tiền</button></div>
+        <div class="btn-row"><button class="btn ghost" data-act="openImport">${Icon.inline("i:import")} Nhập sao kê ngân hàng (Excel, CSV)</button></div>`
       ) +
       h.section(
         "Danh mục",
@@ -456,7 +456,7 @@
     return `<div class="cat-grid" data-for="${type}">${list
       .map(
         (c) => `<label><input type="radio" name="cat_${type}" value="${c.id}" ${c.id === sel ? "checked" : ""}>
-        <span><i>${h.esc(c.icon)}</i>${h.esc(c.name)}</span></label>`
+        <span>${Icon.tile(c.icon, "sm")}${h.esc(c.name)}</span></label>`
       )
       .join("")}</div>`;
   }
@@ -552,7 +552,7 @@
       `<form class="form" id="sheetForm">
         <input name="name" class="big" required maxlength="60" placeholder="Ví dụ: Vietcombank, MoMo" value="${h.esc(w.name)}" ${isNew ? "autofocus" : ""}>
         <label>Loại<select name="type">${Object.entries(WALLET_TYPES)
-          .map(([v, t]) => `<option value="${v}" ${(w.type || "bank") === v ? "selected" : ""}>${t.icon} ${t.label}</option>`)
+          .map(([v, t]) => `<option value="${v}" ${(w.type || "bank") === v ? "selected" : ""}>${t.label}</option>`)
           .join("")}</select></label>
         <label>Số dư ban đầu (lúc bắt đầu dùng app)<input name="initial" class="money-input" inputmode="numeric" value="${w.initial ? nf.format(Math.abs(w.initial)) : ""}" placeholder="0"></label>
         <label class="switch"><input type="checkbox" name="negative" ${w.initial < 0 ? "checked" : ""}> Đây là số tiền đang nợ (thẻ tín dụng)</label>
@@ -579,7 +579,7 @@
     h.openSheet(
       c ? "Ngân sách: " + c.name : pick ? "Ngân sách danh mục" : "Ngân sách tổng mỗi tháng",
       `<form class="form" id="sheetForm">
-        ${pick ? `<label>Danh mục<select name="categoryId">${avail.map((x) => `<option value="${x.id}">${h.esc(x.icon + " " + x.name)}</option>`).join("")}</select></label>` : ""}
+        ${pick ? `<label>Danh mục<select name="categoryId">${avail.map((x) => `<option value="${x.id}">${h.esc(Icon.text(x.icon) + x.name)}</option>`).join("")}</select></label>` : ""}
         <div class="amount-box"><input name="amount" class="money-input" inputmode="numeric" required placeholder="0" value="${b ? nf.format(b.amount) : ""}" autofocus><span>₫</span></div>
         <p class="hint">Hạn mức chi mỗi tháng. App cảnh báo khi bạn chi tới 80% và khi vượt 100%.</p>
         <div class="btn-row">
@@ -605,7 +605,7 @@
         .map((v) => `<button class="${type === v ? "on" : ""}" data-act="manageCats" data-type="${v}">${v === "out" ? "Khoản chi" : "Khoản thu"}</button>`)
         .join("")}</div>
       <div class="list">${cats(type)
-        .map((c) => `<div class="row" data-act="editCat" data-id="${c.id}"><span class="tx-icon">${h.esc(c.icon)}</span><div class="row-main"><div class="row-title">${h.esc(c.name)}</div></div><span class="muted">›</span></div>`)
+        .map((c) => `<div class="row" data-act="editCat" data-id="${c.id}"><span class="tx-icon">${Icon.tile(c.icon)}</span><div class="row-main"><div class="row-title">${h.esc(c.name)}</div></div><span class="muted">›</span></div>`)
         .join("")}</div>
       <div class="btn-row"><button class="btn ghost" data-act="editCat" data-type="${type}">+ Thêm danh mục</button></div>`
     );
@@ -618,18 +618,16 @@
     h.openSheet(
       isNew ? "Danh mục mới" : "Sửa danh mục",
       `<form class="form" id="sheetForm">
-        <div class="two icon-name">
-          <input name="icon" maxlength="8" value="${h.esc(c.icon || "📌")}" class="emoji" aria-label="Biểu tượng">
-          <input name="name" class="big" required maxlength="40" placeholder="Tên danh mục" value="${h.esc(c.name)}" ${isNew ? "autofocus" : ""}>
-        </div>
-        <p class="hint">Danh mục ${ty === "out" ? "khoản chi" : "khoản thu"}. Ô bên trái là biểu tượng: chạm vào rồi chọn emoji trên bàn phím.</p>
+        <input name="name" class="big" required maxlength="40" placeholder="Tên danh mục" value="${h.esc(c.name)}" ${isNew ? "autofocus" : ""}>
+        <p class="hint">Danh mục ${ty === "out" ? "khoản chi" : "khoản thu"}. Chọn một biểu tượng bên dưới.</p>
+        ${Icon.picker("icon", c.icon || "i:pin")}
         <div class="btn-row">
           ${isNew ? "" : `<button type="button" class="btn ghost danger-t" data-act="deleteCat" data-id="${c.id}">Xoá</button>`}
           <button class="btn grow" type="submit">${isNew ? "Thêm" : "Lưu"}</button>
         </div>
       </form>`,
       (fd) => {
-        S.upsert("categories", { id: c.id, type: ty, name: fd.get("name").trim(), icon: fd.get("icon").trim() || "📌", order: c.order ?? 900 + cats(ty).length });
+        S.upsert("categories", { id: c.id, type: ty, name: fd.get("name").trim(), icon: (fd.get("icon") || "").trim() || "i:pin", order: c.order ?? 900 + cats(ty).length });
         setTimeout(() => catsSheet(ty), 300);
       }
     );

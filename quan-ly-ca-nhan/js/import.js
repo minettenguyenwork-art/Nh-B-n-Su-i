@@ -425,7 +425,7 @@
       `<optgroup label="${label}">${S.all("categories")
         .filter((c) => c.type === type)
         .sort((a, b) => (a.order ?? 999) - (b.order ?? 999))
-        .map((c) => `<option value="${c.id}" ${c.id === cur ? "selected" : ""}>${h.esc(c.icon + " " + c.name)}</option>`)
+        .map((c) => `<option value="${c.id}" ${c.id === cur ? "selected" : ""}>${h.esc(Icon.text(c.icon) + c.name)}</option>`)
         .join("")}</optgroup>`;
     return group("out", "Khoản chi") + group("in", "Khoản thu");
   }
@@ -435,9 +435,9 @@
     const badge = r.prev
       ? `<span class="imp-badge">↩︎ Đã nhập trước đó</span>`
       : r.dup
-        ? `<span class="imp-badge warn">⚠️ Có thể trùng với khoản bạn đã ghi tay</span>`
+        ? `<span class="imp-badge warn">${Icon.inline("i:warning")} Có thể trùng với khoản bạn đã ghi tay</span>`
         : r.by === "none"
-          ? `<span class="imp-badge q">❔ Chưa rõ, hãy chọn danh mục</span>`
+          ? `<span class="imp-badge q">${Icon.inline("i:question")} Chưa rõ, hãy chọn danh mục</span>`
           : r.by === "rule"
             ? `<span class="imp-badge ok">✓ Theo quy tắc của bạn</span>`
             : "";
@@ -504,14 +504,14 @@
 
     return `
     <section class="card">
-      <div class="card-head"><h2>📄 ${h.esc(st.fileName)}</h2></div>
+      <div class="card-head"><h2>${Icon.inline("i:file")} ${h.esc(st.fileName)}</h2></div>
       <p class="hint">${rows.length} giao dịch · ${D.short(dates[0])} → ${D.short(dates[dates.length - 1])}. File chỉ được đọc trên máy này, không gửi đi đâu.</p>
       <div class="form"><label>Nhập vào ví${wsel}</label></div>
       ${onlyCash ? `<p class="hint small">Bạn chưa có ví ngân hàng. <button class="link" data-act="addWallet">+ Tạo ví ngân hàng</button></p>` : ""}
       <div class="imp-stats">
-        <span>✅ Tự phân loại <b>${n.auto}</b></span>
-        <span>❔ Chưa rõ <b>${n.none}</b></span>
-        ${n.dup ? `<span>⚠️ Có thể trùng <b>${n.dup}</b></span>` : ""}
+        <span>${Icon.inline("i:check")} Tự phân loại <b>${n.auto}</b></span>
+        <span>${Icon.inline("i:question")} Chưa rõ <b>${n.none}</b></span>
+        ${n.dup ? `<span>${Icon.inline("i:warning")} Có thể trùng <b>${n.dup}</b></span>` : ""}
         ${n.prev ? `<span>↩︎ Đã nhập trước <b>${n.prev}</b></span>` : ""}
       </div>
       ${
@@ -545,9 +545,9 @@
       "Nhập sao kê ngân hàng",
       `<div class="form">
         <p class="hint">Tải sao kê từ internet banking hoặc app ngân hàng dưới dạng <b>Excel (.xlsx)</b> hoặc <b>CSV</b>, rồi chọn file ở đây. App sẽ tự nhận diện các cột, tự xếp từng khoản vào danh mục, rồi để bạn xem lại trước khi nhập.</p>
-        <label class="btn file-btn">📂 Chọn file sao kê<input type="file" id="stmtFile" accept=".xlsx,.xls,.csv,.txt,.htm,.html,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" hidden></label>
+        <label class="btn file-btn">${Icon.inline("i:folder")} Chọn file sao kê<input type="file" id="stmtFile" accept=".xlsx,.xls,.csv,.txt,.htm,.html,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" hidden></label>
         <ul class="tips small">
-          <li>🔒 File được đọc ngay trên điện thoại, <b>không gửi đi đâu</b>.</li>
+          <li>${Icon.inline("i:lock")} File được đọc ngay trên điện thoại, <b>không gửi đi đâu</b>.</li>
           <li>Nhập lại cùng một sao kê (hoặc sao kê có ngày trùng nhau) sẽ không bị ghi trùng.</li>
           <li>Khi bạn sửa danh mục, app có thể <b>nhớ quy tắc</b> để lần sau tự xếp đúng.</li>
           <li>Chưa đọc được PDF.</li>
@@ -647,7 +647,7 @@
           ? `<div class="list">${rules
               .map((r) => {
                 const c = S.get("categories", r.categoryId) || { icon: "❔", name: "Danh mục đã xoá" };
-                return `<div class="row"><div class="row-main"><div class="row-title">“${h.esc(r.keyword)}”</div><div class="row-meta"><span>→ ${h.esc(c.icon + " " + c.name)}</span></div></div><button class="icon-btn" data-act="deleteRule" data-id="${r.id}" aria-label="Xoá quy tắc">✕</button></div>`;
+                return `<div class="row"><div class="row-main"><div class="row-title">“${h.esc(r.keyword)}”</div><div class="row-meta"><span>→ ${Icon.label(c.icon, c.name)}</span></div></div><button class="icon-btn" data-act="deleteRule" data-id="${r.id}" aria-label="Xoá quy tắc">✕</button></div>`;
               })
               .join("")}</div>`
           : `<p class="muted">Chưa có quy tắc nào.</p>`
@@ -696,7 +696,7 @@
         row.querySelector(".rule-slot").innerHTML = `<div class="rule-bar">
           <span>Lần sau tự xếp các khoản có chữ</span>
           <input value="${h.esc(guessKeyword(r))}" aria-label="Từ khoá">
-          <span>vào <b>${h.esc(c.icon + " " + c.name)}</b>?</span>
+          <span>vào <b>${Icon.label(c.icon, c.name)}</b>?</span>
           <button class="btn ghost" data-act="impRule" data-i="${r.i}">Nhớ</button></div>`;
       } else if (kind === "wallet") {
         st.walletId = el.value;

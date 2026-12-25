@@ -25,10 +25,10 @@
     <h1 id="title">Hôm nay</h1>
     <div class="top-actions">
       <button class="icon-btn" id="syncBtn" data-act="sync" aria-label="Đồng bộ">
-        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8M18 2v4h-4M6 22v-4h4"/></svg>
+        <span data-ic="sync"></span>
       </button>
       <button class="icon-btn" data-act="settings" aria-label="Cài đặt">
-        <svg viewBox="0 0 24 24" width="22" height="22"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></g></svg>
+        <span data-ic="gear"></span>
       </button>
     </div>
   </header>
@@ -38,11 +38,11 @@
   <button id="fab" class="fab" data-act="quickAdd" aria-label="Thêm mới">+</button>
 
   <nav class="tabbar">
-    <button class="tab on" data-view="today"><span>☀️</span>Hôm nay</button>
-    <button class="tab" data-view="calendar"><span>📅</span>Lịch</button>
-    <button class="tab" data-view="tasks"><span>✅</span>Việc</button>
-    <button class="tab" data-view="money"><span>💰</span>Tiền</button>
-    <button class="tab" data-view="habits"><span>🌱</span>Thói quen</button>
+    <button class="tab on" data-view="today"><span class="tab-ic" data-ic="sun"></span>Hôm nay</button>
+    <button class="tab" data-view="calendar"><span class="tab-ic" data-ic="calendar"></span>Lịch</button>
+    <button class="tab" data-view="tasks"><span class="tab-ic" data-ic="tasks"></span>Việc</button>
+    <button class="tab" data-view="money"><span class="tab-ic" data-ic="wallet"></span>Tiền</button>
+    <button class="tab" data-view="habits"><span class="tab-ic" data-ic="plant"></span>Thói quen</button>
   </nav>
 
   <div id="backdrop"></div>
@@ -67,6 +67,7 @@
 
   <div id="toast" role="status"></div>
 
+  <script src="js/icons.js"></script>
   <script src="js/store.js"></script>
   <script src="js/finance.js"></script>
   <script src="js/import.js"></script>
