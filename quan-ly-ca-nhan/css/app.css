@@ -1,30 +1,51 @@
-/* ===== Màu sắc — đổi ở đây ===== */
+/* =========================================================
+ * GIAO DIỆN "KÍNH MỜ HOÀNG HÔN"
+ * Nền chuyển sắc cam đào → be → nâu xám, thẻ kính trắng mờ,
+ * nút và ô được chọn màu than đậm. Đổi màu ở đây.
+ * ========================================================= */
 :root {
-  --primary: #2f7d6d;
-  --primary-soft: #e3f1ed;
-  --bg: #f4f3ef;
-  --card: #ffffff;
-  --text: #1d2321;
-  --muted: #7a817e;
-  --line: #e7e5df;
-  --danger: #d93d42;
-  --radius: 18px;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 14px rgba(0, 0, 0, 0.04);
+  --primary: #2b2420;          /* than đậm: nút chính, ô đang chọn */
+  --on-primary: #fff8f1;       /* chữ trên nền --primary */
+  --primary-soft: rgba(255, 255, 255, 0.55);
+  --bg: #efe4d9;               /* ô nhỏ, nền phụ */
+  --field: rgba(255, 255, 255, 0.62);
+  --card: rgba(255, 251, 247, 0.66);
+  --sheet: rgba(251, 246, 241, 0.9);
+  --glass-edge: rgba(255, 255, 255, 0.7);
+  --glass-blur: blur(22px) saturate(160%);
+  --text: #241e1b;
+  --muted: #85776d;
+  --line: rgba(84, 62, 50, 0.12);
+  --danger: #c2412f;
+  --inc: #5a7434;              /* số tiền thu vào */
+  --radius: 24px;
+  --shadow: 0 1px 1px rgba(80, 55, 40, 0.04), 0 10px 30px rgba(80, 55, 40, 0.08);
+  --sky: radial-gradient(110% 55% at 75% -8%, #fff3dc 0%, rgba(255, 236, 205, 0) 62%),
+    radial-gradient(70% 40% at 0% 30%, rgba(246, 205, 170, 0.55) 0%, rgba(246, 205, 170, 0) 70%),
+    linear-gradient(180deg, #f2d6ba 0%, #ecd9c9 32%, #dccbbd 62%, #bba899 100%);
   --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-t: env(safe-area-inset-top, 0px);
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --primary: #4fb39c;
-    --primary-soft: #183630;
-    --bg: #121514;
-    --card: #1c201f;
-    --text: #eef1f0;
-    --muted: #8f9895;
-    --line: #2b3130;
-    --danger: #ff6b6f;
-    --shadow: none;
+    --primary: #f1e4d6;
+    --on-primary: #241d1a;
+    --primary-soft: rgba(255, 238, 222, 0.1);
+    --bg: #3a302b;
+    --field: rgba(255, 238, 222, 0.07);
+    --card: rgba(48, 39, 35, 0.6);
+    --sheet: rgba(40, 33, 30, 0.92);
+    --glass-edge: rgba(255, 238, 222, 0.09);
+    --text: #f3ebe3;
+    --muted: #a8998e;
+    --line: rgba(255, 235, 215, 0.11);
+    --danger: #ff7b6b;
+    --inc: #aac77f;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    --sky: radial-gradient(110% 55% at 75% -8%, #6e4a35 0%, rgba(110, 74, 53, 0) 62%),
+      radial-gradient(70% 40% at 0% 30%, rgba(120, 78, 60, 0.35) 0%, rgba(120, 78, 60, 0) 70%),
+      linear-gradient(180deg, #3b2b23 0%, #2c231f 40%, #1c1715 100%);
   }
 }
 
@@ -334,14 +355,14 @@ main { max-width: 640px; margin: 0 auto; padding: 4px 14px 24px; }
  * TÀI CHÍNH
  * ========================================================= */
 :root {
-  --s1: #257de0;  /* cột Thu */
-  --s2: #f47230;  /* cột Chi */
+  --s1: #3f6db0;  /* cột Thu */
+  --s2: #c9702f;  /* cột Chi */
   --good: #0aac23;
   --warn: #fbb315;
   --crit: #dc3c3d;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --s1: #338ced; --s2: #e76624; }
+  :root { --s1: #5b8be0; --s2: #d6773a; }
 }
 
 .money-hero {
@@ -516,3 +537,102 @@ main { max-width: 640px; margin: 0 auto; padding: 4px 14px 24px; }
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
 .imp-bar .btn.ghost { flex: none; }
+
+
+/* =========================================================
+ * KÍNH MỜ — ghi đè màu và hiệu ứng (bố cục, nút giữ nguyên)
+ * ========================================================= */
+body {
+  font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: #e6d3c2;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--sky);
+}
+@media (prefers-color-scheme: dark) { body { background: #2a211d; } }
+
+/* Thanh trên & thanh tab: kính trong */
+.topbar { background: linear-gradient(180deg, color-mix(in srgb, var(--sheet) 55%, transparent), transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.topbar h1 { font-weight: 500; letter-spacing: -0.025em; }
+.topbar .icon-btn { background: var(--primary-soft); border: 1px solid var(--glass-edge); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); }
+.topbar .top-actions { gap: 8px; }
+.tabbar { background: var(--card); border-top: 1px solid var(--glass-edge); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); }
+
+/* Thẻ kính */
+.card, .seg button, .habit, .hchip {
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+}
+.card { background: var(--card); border: 1px solid var(--glass-edge); box-shadow: var(--shadow); }
+.card-head h2 { font-weight: 600; letter-spacing: -0.01em; }
+.habit { background: color-mix(in srgb, var(--card) 70%, transparent); border-color: var(--glass-edge); }
+.hchip { background: var(--primary-soft); border-color: var(--glass-edge); }
+
+/* Khối chào buổi sáng: kính sáng, chữ tối như ảnh mẫu */
+.hero {
+  background: linear-gradient(160deg, rgba(255, 248, 240, 0.72), rgba(255, 236, 216, 0.38));
+  color: var(--text); border: 1px solid var(--glass-edge); box-shadow: var(--shadow);
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+}
+.hero-greet { opacity: 1; color: var(--muted); }
+.hero-date { font-weight: 400; font-size: 30px; line-height: 1.1; letter-spacing: -0.02em; }
+.hero .stat { background: rgba(255, 255, 255, 0.7); border: 1px solid var(--glass-edge); }
+.hero .stat b { font-weight: 500; }
+.hero .stat span { opacity: 1; color: var(--muted); }
+.hero .progress { background: rgba(43, 36, 32, 0.1); }
+.hero .progress i { background: var(--primary); }
+.hero-sub { opacity: 1; color: var(--muted); }
+.next { background: var(--primary); color: var(--on-primary); }
+@media (prefers-color-scheme: dark) {
+  .hero { background: linear-gradient(160deg, rgba(255, 238, 222, 0.12), rgba(255, 238, 222, 0.04)); }
+  .hero .stat { background: rgba(255, 238, 222, 0.08); }
+  .hero .progress { background: rgba(255, 238, 222, 0.12); }
+}
+
+/* Khối tiền: kính tối màu than */
+.money-hero {
+  background: linear-gradient(150deg, rgba(43, 36, 32, 0.9), rgba(96, 74, 62, 0.82));
+  border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 14px 34px rgba(60, 40, 28, 0.22);
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+}
+.mh-bal b { font-weight: 500; }
+@media (prefers-color-scheme: dark) {
+  .money-hero { background: linear-gradient(150deg, rgba(255, 238, 222, 0.14), rgba(255, 238, 222, 0.05)); }
+}
+
+/* Nút */
+.btn { color: var(--on-primary); font-weight: 600; }
+.btn.ghost, .mini { background: var(--primary-soft); color: var(--text); border: 1px solid var(--glass-edge); }
+.fab { color: var(--on-primary); box-shadow: 0 10px 26px rgba(43, 36, 32, 0.32); }
+.seg button { background: var(--card); border: 1px solid var(--glass-edge); }
+.seg button.on, .seg.in-sheet button.on { background: var(--primary); color: var(--on-primary); }
+.rule-bar .btn, .days input:checked + span { color: var(--on-primary); }
+.btn.danger-bg { color: #fff; }
+
+/* Lịch: ô ngày trắng mờ, ngày chọn màu than */
+.day { background: rgba(255, 255, 255, 0.6); border: 1px solid var(--glass-edge); margin: 2px; border-radius: 14px; }
+.day.other { background: rgba(255, 255, 255, 0.25); }
+.day.sel { background: var(--primary); }
+.day.sel .num { background: none; color: var(--on-primary); }
+.day.sel.sun .num { color: var(--on-primary); }
+.day.today:not(.sel) .num { color: var(--text); box-shadow: inset 0 0 0 1.5px var(--text); }
+@media (prefers-color-scheme: dark) {
+  .day { background: rgba(255, 238, 222, 0.06); }
+  .day.other { background: transparent; }
+}
+
+/* Ô nhập */
+.form input:not([type="checkbox"]):not([type="radio"]), .form select, .form textarea, .imp-main select { background: var(--field); }
+.form input:focus, .form select:focus, .form textarea:focus { border-color: var(--text); }
+.form .amount-box input.money-input { background: none; }
+
+/* Bảng nhập liệu, hộp xác nhận: kính đặc hơn */
+#backdrop { background: rgba(48, 32, 22, 0.32); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+#sheet, .confirm-box { background: var(--sheet); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-edge); }
+#sheet { border-bottom: 0; }
+.imp-bar { background: color-mix(in srgb, var(--sheet) 70%, transparent); }
+
+/* Màu chữ tiền */
+.amt.inc, .type-pick .tp-in input:checked + span { color: var(--inc); }
+.event.live { background: rgba(255, 255, 255, 0.7); }
+@media (prefers-color-scheme: dark) { .event.live { background: rgba(255, 238, 222, 0.08); } }
