@@ -7,13 +7,13 @@
 
   /* ---------- Hằng số ---------- */
   const PRI = {
-    q1: { label: "Gấp & quan trọng", short: "Làm ngay", color: "#c2493d" },
-    q2: { label: "Quan trọng, chưa gấp", short: "Lên lịch", color: "#4f6a9a" },
-    q3: { label: "Gấp, ít quan trọng", short: "Làm nhanh", color: "#c2842a" },
-    q4: { label: "Không gấp, không quan trọng", short: "Để sau", color: "#958980" },
+    q1: { label: "Gấp & quan trọng", short: "Làm ngay", color: "#c0504d" },
+    q2: { label: "Quan trọng, chưa gấp", short: "Lên lịch", color: "#4f6d94" },
+    q3: { label: "Gấp, ít quan trọng", short: "Làm nhanh", color: "#c79233" },
+    q4: { label: "Không gấp, không quan trọng", short: "Để sau", color: "#8a96a3" },
   };
-  // Tông đất ấm, đọc rõ trên cả nền sáng và tối
-  const COLORS = ["#a0674a", "#c2842a", "#7c8a4d", "#5e7d96", "#b0706f", "#8a6a8f", "#4f8a83", "#7a6b62"];
+  // Tông lạnh dịu (xanh đá, xanh băng...), đọc rõ trên nền sáng và tối
+  const COLORS = ["#4f6d94", "#6f93ba", "#4f8a8b", "#7d9478", "#b57b85", "#8a7fae", "#c29a4c", "#75808c"];
   const REPEAT = {
     none: "Không lặp",
     daily: "Hằng ngày",
@@ -400,7 +400,7 @@
       `<p class="hint">Xoá toàn bộ dữ liệu trên máy này. Nếu đã đồng bộ, lần đồng bộ sau sẽ tải lại dữ liệu từ Google Sheets.</p>
       <button class="btn ghost danger-t" data-act="resetAll">Xoá dữ liệu trên máy này</button>`
     )}
-    <p class="muted small center">Quản lý cá nhân · phiên bản 1.3</p>`;
+    <p class="muted small center">Quản lý cá nhân · phiên bản 1.4</p>`;
   }
 
   /* =========================================================
